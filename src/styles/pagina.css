@@ -11,11 +11,11 @@
 .topo-nav { display: none; gap: 28px; margin-left: auto; }
 .topo-nav a {
   color: var(--tria-marinho); text-decoration: none; font-weight: 700; font-size: 0.9375rem;
-  padding: 8px 0; border-bottom: 2px solid transparent;
+  padding: 8px 0; border-bottom: 2px solid transparent; white-space: nowrap;
 }
 .topo-nav a:hover { border-bottom-color: var(--tria-marinho); }
 .topo .btn { margin-left: auto; }
-@media (min-width: 860px) {
+@media (min-width: 960px) {
   .topo-nav { display: flex; }
   .topo .btn { margin-left: 0; }
 }
@@ -103,3 +103,6 @@
 .rodape-frase { font-family: var(--f-marca); font-weight: 800; }
 .rodape-mini { font-size: 0.875rem; color: var(--tria-texto-2); max-width: 44em; }
 .linha-vermelha { display: block; height: 4px; width: 96px; background: var(--tria-vermelho); margin-top: 6px; }
+
+/* andamento: estado (ícone + texto) acima da descrição */
+.andamento dd p { margin: 6px 0 0; }

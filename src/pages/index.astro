@@ -21,6 +21,30 @@ const passos = [
   { t: 'Você decide', d: 'Ajusta o texto, escolhe o que entra, monta a prova e imprime. O material é seu.' },
 ];
 
+// Andamento do projeto. Só o que existe nos repositórios; nada aqui está aberto ao público.
+const andamento = [
+  {
+    t: 'Questões oficiais como referência',
+    estado: 'Em conferência',
+    d: 'Lemos as provas oficiais do 2º dia do ENEM, de 2017 a 2025, direto do PDF do INEP: enunciado, alternativas, figuras e gabarito, com a habilidade da Matriz de Referência e a alternativa errada mais marcada pelos candidatos, segundo os dados públicos do INEP. Cada questão guarda a prova e a página de onde veio. O que a leitura não garante vai para uma pessoa conferir.',
+  },
+  {
+    t: 'Primeiro teste em Química',
+    estado: 'Em teste interno',
+    d: 'As sugestões começam por Química, com o formato medido em questões reais do ENEM. Ainda não passaram pela revisão de professores, e a qualidade ainda não foi medida.',
+  },
+  {
+    t: 'Conferência antes de chegar a você',
+    estado: 'Em teste interno',
+    d: 'Antes de uma sugestão aparecer, conferências automáticas olham as contas e as unidades, se as alternativas não são a mesma frase com uma palavra trocada, se o enunciado não entrega a resposta e se cada afirmação aponta a fonte. O que não passa chega como pendente. Nada disso substitui a sua revisão.',
+  },
+  {
+    t: 'Onde você vai montar o simulado',
+    estado: 'Em construção',
+    d: 'A base do sistema em que você vai entrar, revisar e guardar seus simulados começou a ser construída. Ainda não há cadastro nem acesso.',
+  },
+];
+
 const compromissos = [
   { t: 'Autonomia', d: 'O professor conduz as escolhas pedagógicas. A trIA assina em letra pequena; o protagonista é o seu material.' },
   { t: 'Rigor', d: 'Conteúdo, gabaritos e resoluções precisam de evidências e verificações.' },
@@ -41,6 +65,7 @@ const logoRotulosAcessivel = logoRotulos
       <nav class="topo-nav" aria-label="Seções">
         <a href="#demo">Demonstração</a>
         <a href="#como">Como funciona</a>
+        <a href="#andamento">Andamento</a>
         <a href="#quem-somos">Quem somos</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
@@ -98,6 +123,26 @@ const logoRotulosAcessivel = logoRotulos
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="andamento" aria-labelledby="andamento-t">
+      <div class="wrap duas">
+        <div class="duas-lado">
+          <h2 id="andamento-t">Em que ponto estamos</h2>
+          <p>O que já foi construído, e o que ainda falta conferir. Atualizado em novembro de 2026.</p>
+        </div>
+        <dl class="compromissos andamento">
+          {andamento.map((a) => (
+            <div>
+              <dt>{a.t}</dt>
+              <dd>
+                <span class="selo selo-pend"><Fragment set:html={icone('pendente', 16)} />{a.estado}</span>
+                <p>{a.d}</p>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
 

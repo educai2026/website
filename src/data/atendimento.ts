@@ -45,9 +45,24 @@ export const duvidas: Duvida[] = [
   {
     id: 'areas',
     pergunta: 'Quais áreas a trIA cobre?',
-    resposta: 'Começamos por Matemática e Ciências da Natureza, no padrão do ENEM.',
+    resposta:
+      'Começamos por Matemática e Ciências da Natureza, no padrão do ENEM. O primeiro teste interno é em Química.',
     chaves: ['area', 'areas', 'disciplina', 'disciplinas', 'materia', 'materias', 'matematica', 'fisica', 'quimica', 'biologia', 'portugues', 'linguagens', 'humanas', 'redacao'],
     naPagina: true,
+  },
+  {
+    id: 'referencia',
+    pergunta: 'De onde vêm as questões do ENEM usadas como referência?',
+    resposta:
+      'Das provas oficiais do 2º dia, de 2017 a 2025, lidas direto do PDF publicado pelo INEP. Cada questão guarda a prova e a página de onde veio. O que a leitura não garante vai para uma pessoa conferir, e essa conferência ainda está em andamento.',
+    chaves: ['referencia', 'referencias', 'origem', 'oficiais', 'provas', 'anteriores', 'antigas', 'banco', 'acervo', 'anos'],
+  },
+  {
+    id: 'conferencia',
+    pergunta: 'O que é conferido antes de uma questão chegar a mim?',
+    resposta:
+      'Conferências automáticas olham as contas e as unidades, se as alternativas não são a mesma frase com uma palavra trocada, se o enunciado não entrega a resposta e se cada afirmação aponta a fonte. O que não passa chega como pendente. Elas estão em teste e não substituem a sua revisão.',
+    chaves: ['conferido', 'conferida', 'conferencia', 'checagem', 'checa', 'revisa', 'contas', 'calculo', 'unidades', 'alternativas', 'qualidade', 'automatica'],
   },
   {
     id: 'imprimir',
@@ -153,6 +168,7 @@ export const roteiro: Record<string, Passo> = {
     ],
     opcoes: [
       { rotulo: 'Ver a demonstração', acao: 'demo' },
+      { rotulo: 'De onde vêm as questões de referência?', duvida: 'referencia' },
       { rotulo: 'Já posso usar?', duvida: 'usar' },
       { rotulo: 'Tenho outra dúvida', vai: 'duvidas' },
     ],
@@ -162,6 +178,7 @@ export const roteiro: Record<string, Passo> = {
     opcoes: [
       { rotulo: 'A trIA monta a prova no meu lugar?', duvida: 'monta' },
       { rotulo: 'Como sei se uma questão está correta?', duvida: 'correta' },
+      { rotulo: 'O que é conferido antes de chegar a mim?', duvida: 'conferencia' },
       { rotulo: 'O que é a taxa de similaridade?', duvida: 'similaridade' },
       { rotulo: 'Posso mudar o texto das questões?', duvida: 'editar' },
       { rotulo: 'Dá para imprimir o simulado?', duvida: 'imprimir' },
