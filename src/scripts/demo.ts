@@ -58,10 +58,12 @@ function iniciar(raiz: HTMLElement) {
       if (editando) {
         el.setAttribute('contenteditable', 'true');
         el.setAttribute('role', 'textbox');
+        el.setAttribute('aria-multiline', 'true');
         el.setAttribute('aria-label', 'Texto da questão, editável');
       } else {
         el.removeAttribute('contenteditable');
         el.removeAttribute('role');
+        el.removeAttribute('aria-multiline');
         el.removeAttribute('aria-label');
       }
     }
@@ -79,6 +81,7 @@ function iniciar(raiz: HTMLElement) {
       selo.innerHTML = `${icone('pendente', 16)}<span>${i === 0 ? 'Pendente: texto editado' : 'Pendente'}</span>`;
     });
     um('.dq-aviso', li).hidden = false;
+    document.querySelector('#demo-status')!.textContent = 'Texto editado. A questão voltou para pendente.';
     desenharSimulado(); // a linha do simulado passa a mostrar "editada"
   }
 
@@ -166,7 +169,7 @@ function iniciar(raiz: HTMLElement) {
   function limpar<T extends Node>(no: T): T {
     if (no instanceof HTMLElement) {
       for (const el of [no, ...no.querySelectorAll<HTMLElement>('*')]) {
-        for (const attr of ['contenteditable', 'role', 'aria-label', 'data-editavel', 'id']) el.removeAttribute(attr);
+        for (const attr of ['contenteditable', 'role', 'aria-multiline', 'aria-label', 'data-editavel', 'id']) el.removeAttribute(attr);
       }
     }
     return no;
