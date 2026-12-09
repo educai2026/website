@@ -46,7 +46,7 @@ export const duvidas: Duvida[] = [
     id: 'areas',
     pergunta: 'Quais áreas a trIA cobre?',
     resposta:
-      'Começamos por Matemática e Ciências da Natureza, no padrão do ENEM. O primeiro teste interno é em Química.',
+      'Começamos por Matemática e Ciências da Natureza, no padrão do ENEM. As sugestões já funcionam em Química e Física.',
     chaves: ['area', 'areas', 'disciplina', 'disciplinas', 'materia', 'materias', 'matematica', 'fisica', 'quimica', 'biologia', 'portugues', 'linguagens', 'humanas', 'redacao'],
     naPagina: true,
   },
@@ -133,7 +133,7 @@ export const roteiro: Record<string, Passo> = {
     ],
   },
   rede: {
-    falas: ['A trIA começa justamente por Matemática e Ciências da Natureza.', 'Em qual rede você dá aula?'],
+    falas: ['A trIA começa justamente por Matemática e Ciências da Natureza, e as sugestões já funcionam em Química e Física.', 'Em qual rede você dá aula?'],
     opcoes: [
       { rotulo: 'Pública', vai: 'convite' },
       { rotulo: 'Privada', vai: 'convite' },
