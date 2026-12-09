@@ -26,8 +26,8 @@ export const andamento: { t: string; estado: string; d: string; mais?: string }[
   },
   {
     t: 'Onde você vai montar o simulado',
-    estado: 'Em construção',
-    d: 'A base do sistema em que você vai entrar, revisar e guardar seus simulados começou a ser construída. Ainda não há cadastro nem acesso.',
+    estado: 'Em piloto',
+    d: 'A plataforma em que você vai entrar, revisar e guardar seus simulados já está em uso, em piloto fechado, com professores de uma instituição de ensino. O cadastro aberto ainda não existe.',
   },
 ];
 
