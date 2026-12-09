@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import '../styles/pagina.css';
 import { FORM_URL, PRIVACIDADE } from '../config';
-import logo from '../../trIA-identidade-visual/02-logo/svg/trIA-principal-positivo.svg?raw';
+import Logo from '../components/Logo.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { responsavel, email } = PRIVACIDADE;
@@ -11,7 +11,7 @@ const { responsavel, email } = PRIVACIDADE;
 <Base titulo="Privacidade · trIA" descricao="Como a trIA trata os dados da lista de espera: o que é coletado, para quê e como pedir a remoção.">
   <header class="topo">
     <div class="wrap topo-in">
-      <a class="topo-logo" href={`${base}/`} aria-label="trIA, início"><Fragment set:html={logo} /></a>
+      <a class="topo-logo" href={`${base}/`} aria-label="trIA, início"><Logo /></a>
     </div>
   </header>
   <main id="conteudo" class="texto-legal">

@@ -5,65 +5,22 @@ import Atendimento from '../components/Atendimento.astro';
 import { FORM_URL, MOCKUP, PRIVACIDADE } from '../config';
 import { equipe } from '../data/equipe';
 import { duvidas } from '../data/atendimento';
+import { passos, andamento, compromissos } from '../data/home';
 import { questoes } from '../data/questoes';
 import { icone } from '../lib/icones';
 import '../styles/pagina.css';
-import logo from '../../trIA-identidade-visual/02-logo/svg/trIA-principal-positivo.svg?raw';
-import logoRotulos from '../../trIA-identidade-visual/02-logo/svg/trIA-conceitual-com-rotulos.svg?raw';
+import Logo from '../components/Logo.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const inicio = MOCKUP ? '#topo' : `${base}/`;
 const ano = new Date().getFullYear();
 const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
-
-const passos = [
-  { t: 'Você define', d: 'Habilidade, assunto e nível. As sugestões partem do que você pediu.' },
-  { t: 'Você revisa', d: 'Gabarito, resolução e fonte ficam à vista. O que ainda não foi verificado aparece como pendente.' },
-  { t: 'Você decide', d: 'Ajusta o texto, escolhe o que entra, monta a prova e imprime. O material é seu.' },
-];
-
-// Andamento do projeto. Só o que existe nos repositórios; nada aqui está aberto ao público.
-const andamento = [
-  {
-    t: 'Questões oficiais como referência',
-    estado: 'Em conferência',
-    d: 'Lemos as provas oficiais do 2º dia do ENEM, de 2017 a 2025, direto do PDF do INEP. Cada questão guarda a prova e a página de onde veio, e o que a leitura não garante vai para uma pessoa conferir.',
-    mais: 'De cada questão lemos enunciado, alternativas, figuras e gabarito, com a habilidade da Matriz de Referência e a alternativa errada mais marcada pelos candidatos, segundo os dados públicos do INEP.',
-  },
-  {
-    t: 'Primeiro teste em Química',
-    estado: 'Em teste interno',
-    d: 'As sugestões começam por Química, com o formato medido em questões reais do ENEM. Ainda não passaram pela revisão de professores, e a qualidade ainda não foi medida.',
-  },
-  {
-    t: 'Conferência antes de chegar a você',
-    estado: 'Em teste interno',
-    d: 'Antes de uma sugestão aparecer, conferências automáticas olham as contas e as unidades, se as alternativas não são a mesma frase com uma palavra trocada, se o enunciado não entrega a resposta e se cada afirmação aponta a fonte. O que não passa chega como pendente. Nada disso substitui a sua revisão.',
-  },
-  {
-    t: 'Onde você vai montar o simulado',
-    estado: 'Em construção',
-    d: 'A base do sistema em que você vai entrar, revisar e guardar seus simulados começou a ser construída. Ainda não há cadastro nem acesso.',
-  },
-];
-
-const compromissos = [
-  { t: 'Autonomia', d: 'O professor conduz as escolhas pedagógicas. A trIA fica em segundo plano; o protagonista é o seu material.' },
-  { t: 'Rigor', d: 'Conteúdo, gabaritos e resoluções precisam de evidências e verificações. O que já foi feito e o que falta está em “Em que ponto estamos”.' },
-  { t: 'Transparência', d: 'Fontes, limitações e pendências aparecem na tela.' },
-  { t: 'Acesso', d: 'Leitura fácil, alto contraste e folha em preto para a copiadora, para que mais professores produzam material próprio.' },
-];
-
-// O rótulo do logo com rótulos precisa descrever o que a imagem mostra.
-const logoRotulosAcessivel = logoRotulos
-  .replace('aria-label="trIA"', 'aria-label="Logo trIA com os rótulos: TRI, Teoria de Resposta ao Item, e IA, Inteligência Artificial"')
-  .replace('<title>trIA</title>', '');
 ---
 
 <Base>
   <header class="topo" id="topo">
     <div class="wrap topo-in">
-      <a class="topo-logo" href={inicio} aria-label="trIA, início da página"><Fragment set:html={logo} /></a>
+      <a class="topo-logo" href={inicio} aria-label="trIA, início da página"><Logo /></a>
       <nav class="topo-nav" aria-label="Seções">
         <a href="#demo">Demonstração</a>
         <a href="#como">Como funciona</a>
@@ -173,7 +130,7 @@ const logoRotulosAcessivel = logoRotulos
 
     <section class="sec" aria-labelledby="nome-t">
       <div class="wrap nome-grid">
-        <div class="nome-logo"><Fragment set:html={logoRotulosAcessivel} /></div>
+        <div class="nome-logo"><Logo variante="rotulos" /></div>
         <div class="nome-texto">
           <h2 id="nome-t">Por que trIA</h2>
           <p>
@@ -247,7 +204,7 @@ const logoRotulosAcessivel = logoRotulos
 
   <footer class="rodape">
     <div class="wrap rodape-in">
-      <Fragment set:html={logo} />
+      <Logo />
       <p class="rodape-frase">Inteligência para criar. Clareza para ensinar. Autonomia para transformar.</p>
       <p class="rodape-mini">
         © {ano} trIA. ENEM é um exame do INEP; a trIA não é afiliada ao INEP.

@@ -1,0 +1,22 @@
+---
+// Logo oficial, sempre dos arquivos de trIA-identidade-visual (nunca redesenhar).
+// variante: 'positivo' (topo e rodapé), 'preto' (folha impressa) ou 'rotulos' (explica o nome).
+import positivo from '../../trIA-identidade-visual/02-logo/svg/trIA-principal-positivo.svg?raw';
+import preto from '../../trIA-identidade-visual/02-logo/svg/trIA-principal-preto.svg?raw';
+import rotulos from '../../trIA-identidade-visual/02-logo/svg/trIA-conceitual-com-rotulos.svg?raw';
+
+interface Props { variante?: 'positivo' | 'preto' | 'rotulos' }
+const { variante = 'positivo' } = Astro.props;
+
+// O logo com rótulos precisa descrever o que a imagem mostra; o <title> duplicaria o aria-label.
+const svg =
+  variante === 'preto'
+    ? preto
+    : variante === 'rotulos'
+      ? rotulos
+          .replace('aria-label="trIA"', 'aria-label="Logo trIA com os rótulos: TRI, Teoria de Resposta ao Item, e IA, Inteligência Artificial"')
+          .replace('<title>trIA</title>', '')
+      : positivo;
+---
+
+<Fragment set:html={svg} />
