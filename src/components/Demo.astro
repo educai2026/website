@@ -5,8 +5,8 @@ import { questoes, AREAS, NIVEIS, LETRAS } from '../data/questoes';
 import { rico } from '../lib/formula';
 import { icone } from '../lib/icones';
 import { MOCKUP } from '../config';
-import logoPreto from '../../trIA-identidade-visual/02-logo/svg/trIA-principal-preto.svg?raw';
-import 'katex/dist/katex.min.css';
+import Logo from './Logo.astro';
+import '../styles/katex.css';
 import '../styles/demo.css';
 
 const total = questoes.length;
@@ -38,6 +38,7 @@ const total = questoes.length;
       </div>
     </div>
     <p class="demo-conta" aria-live="polite">{total} questões</p>
+    <p class="sr" id="demo-status" role="status"></p>
   </div>
 
   <div class="demo-corpo">
@@ -233,7 +234,7 @@ const total = questoes.length;
   <template id="folha-modelo">
     <div class="folha">
       <div class="folha-cab">
-        <Fragment set:html={logoPreto} />
+        <Logo variante="preto" />
         <div class="folha-tit">
           <strong data-f="titulo"></strong>
           <span data-f="sub"></span>

@@ -25,8 +25,7 @@
 .hero .linha-azul { margin-bottom: clamp(20px, 3vw, 32px); }
 .hero h1 { max-width: 20em; }
 .junto { white-space: nowrap; }
-.hero-base { display: grid; gap: 24px 64px; align-items: end; margin-top: clamp(24px, 3.5vw, 40px); }
-@media (min-width: 900px) { .hero-base { grid-template-columns: minmax(0, 1fr) auto; } }
+.hero-base { display: grid; gap: 28px; align-items: start; margin-top: clamp(24px, 3.5vw, 40px); }
 .hero-sub { font-size: 1.1875rem; line-height: 1.55; max-width: 34em; }
 .hero-nota { margin-top: 12px; font-size: 0.9375rem; color: var(--tria-texto-2); }
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -65,7 +64,7 @@
 /* o nome */
 .nome-grid { display: grid; gap: 32px 72px; align-items: center; }
 @media (min-width: 900px) { .nome-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.nome-logo svg { width: 100%; max-width: 480px; height: auto; display: block; }
+.nome-logo svg { width: 100%; max-width: 360px; height: auto; display: block; }
 .nome-texto > * + * { margin-top: 16px; }
 .nome-texto p { max-width: 34em; }
 
@@ -106,3 +105,10 @@
 
 /* andamento: estado (ícone + texto) acima da descrição */
 .andamento dd p { margin: 6px 0 0; }
+
+/* Seção de texto corrido, em uma coluna estreita (quebra o par título/lista das seções vizinhas). */
+.coluna > * { max-width: 44rem; }
+.coluna > * + * { margin-top: 14px; }
+.mais { margin-top: 10px; }
+.mais summary { cursor: pointer; color: var(--tria-azul); font-size: var(--tam-m, 0.875rem); }
+.mais p { margin-top: 8px; color: var(--tria-texto-2); }

@@ -1,16 +1,35 @@
 ---
+import '@fontsource/archivo/latin-800.css';
+import '@fontsource/atkinson-hyperlegible/latin-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-700.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
 import '../styles/global.css';
+import archivo800 from '@fontsource/archivo/files/archivo-latin-800-normal.woff2?url';
+import atkinson400 from '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2?url';
 import { SITE_TITLE, SITE_DESC, MOCKUP, GOATCOUNTER } from '../config';
+
+// Cada página pode ter título e descrição próprios; a 404 sai do índice de busca.
+const { titulo, descricao, semIndice = false } = Astro.props as { titulo?: string; descricao?: string; semIndice?: boolean };
+const pagTitulo = titulo ?? SITE_TITLE;
+const pagDesc = descricao ?? SITE_DESC;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const raiz = new URL(`${base}/`, Astro.site).href;
+// Só o que é verdade hoje: o site e a marca. Sem SoftwareApplication enquanto o produto não é público.
 const ld = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'trIA',
-  url: new URL(`${base}/`, Astro.site).href,
-  inLanguage: 'pt-BR',
-  description: SITE_DESC,
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${raiz}#site`, name: 'trIA', url: raiz, inLanguage: 'pt-BR', description: SITE_DESC },
+    {
+      '@type': 'Organization',
+      '@id': `${raiz}#marca`,
+      name: 'trIA',
+      url: raiz,
+      logo: new URL(`${base}/trIA-icone-512.png`, Astro.site).href,
+    },
+  ],
 });
 const og = new URL(`${base}/brand/og-1200x630.png`, Astro.site).href;
 ---
@@ -20,8 +39,11 @@ const og = new URL(`${base}/brand/og-1200x630.png`, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{MOCKUP ? 'Site da trIA' : SITE_TITLE}</title>
-    <meta name="description" content={SITE_DESC} />
+    <title>{MOCKUP ? 'Site da trIA' : pagTitulo}</title>
+    <meta name="description" content={pagDesc} />
+    {semIndice && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={archivo800} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={atkinson400} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#13254A" />
     {!MOCKUP && (
       <Fragment>
@@ -31,17 +53,20 @@ const og = new URL(`${base}/brand/og-1200x630.png`, Astro.site).href;
         <link rel="apple-touch-icon" href={`${base}/apple-touch-icon-180.png`} />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="pt_BR" />
-        <meta property="og:title" content={SITE_TITLE} />
-        <meta property="og:description" content={SITE_DESC} />
+        <meta property="og:site_name" content="trIA" />
+        <meta property="og:title" content={pagTitulo} />
+        <meta property="og:description" content={pagDesc} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={og} />
+        <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="trIA: questões e simulados no padrão ENEM, criados com o professor" />
         <link rel="manifest" href={`${base}/manifest.webmanifest`} />
-        <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
         <script type="application/ld+json" set:html={ld} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pagTitulo} />
+        <meta name="twitter:description" content={pagDesc} />
         <meta name="twitter:image" content={og} />
         {GOATCOUNTER && <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
       </Fragment>

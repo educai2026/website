@@ -1,15 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/pagina.css';
-import logo from '../../trIA-identidade-visual/02-logo/svg/trIA-principal-positivo.svg?raw';
+import Logo from '../components/Logo.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Base>
+<Base titulo="Página não encontrada · trIA" descricao="Esta página não existe. Volte ao início do site da trIA." semIndice>
   <header class="topo">
     <div class="wrap topo-in">
-      <a class="topo-logo" href={`${base}/`} aria-label="trIA, início"><Fragment set:html={logo} /></a>
+      <a class="topo-logo" href={`${base}/`} aria-label="trIA, início"><Logo /></a>
     </div>
   </header>
   <main id="conteudo">
