@@ -46,7 +46,7 @@ export const duvidas: Duvida[] = [
     id: 'areas',
     pergunta: 'Quais áreas a trIA cobre?',
     resposta:
-      'Começamos por Matemática e Ciências da Natureza, no padrão do ENEM. O primeiro teste interno é em Química.',
+      'Começamos por Matemática e Ciências da Natureza, no padrão do ENEM. As sugestões já funcionam em Química e Física.',
     chaves: ['area', 'areas', 'disciplina', 'disciplinas', 'materia', 'materias', 'matematica', 'fisica', 'quimica', 'biologia', 'portugues', 'linguagens', 'humanas', 'redacao'],
     naPagina: true,
   },
@@ -74,7 +74,7 @@ export const duvidas: Duvida[] = [
     id: 'usar',
     pergunta: 'Já posso usar?',
     resposta:
-      'Ainda não. A trIA está em desenvolvimento. Quem entra na lista de espera é avisado quando houver novidades.',
+      'Ainda não está aberta ao público. A trIA está em piloto fechado, com professores de uma instituição de ensino. Para conhecer ou levar a trIA para a sua escola ou curso, fale com a gente pelo formulário.',
     chaves: ['usar', 'acesso', 'acessar', 'cadastro', 'cadastrar', 'login', 'conta', 'quando', 'lancamento', 'abrir', 'disponivel', 'testar', 'comecar'],
     naPagina: true,
   },
@@ -92,7 +92,7 @@ export const duvidas: Duvida[] = [
 export const semResposta = [
   {
     chaves: ['preco', 'precos', 'custa', 'custo', 'valor', 'valores', 'pagar', 'pago', 'gratis', 'gratuito', 'gratuita', 'plano', 'planos', 'mensalidade', 'assinatura'],
-    resposta: 'Os valores ainda não foram divulgados. As novidades saem pela lista de espera.',
+    resposta: 'Os valores ainda não estão publicados. Fale com a gente pelo formulário.',
   },
 ];
 
@@ -109,7 +109,7 @@ export interface Passo {
 }
 
 const convite: Opcao[] = [
-  { rotulo: 'Entrar na lista de espera', acao: 'formulario' },
+  { rotulo: 'Falar com a trIA', acao: 'formulario' },
   { rotulo: 'Ver a demonstração', acao: 'demo' },
   { rotulo: 'Tenho uma dúvida', vai: 'duvidas' },
 ];
@@ -133,7 +133,7 @@ export const roteiro: Record<string, Passo> = {
     ],
   },
   rede: {
-    falas: ['A trIA começa justamente por Matemática e Ciências da Natureza.', 'Em qual rede você dá aula?'],
+    falas: ['A trIA começa justamente por Matemática e Ciências da Natureza, e as sugestões já funcionam em Química e Física.', 'Em qual rede você dá aula?'],
     opcoes: [
       { rotulo: 'Pública', vai: 'convite' },
       { rotulo: 'Privada', vai: 'convite' },
@@ -143,13 +143,13 @@ export const roteiro: Record<string, Passo> = {
   outra: {
     falas: [
       'Por enquanto começamos por Matemática e Ciências da Natureza.',
-      'Você pode entrar na lista de espera e contar qual é a sua área.',
+      'Você pode falar com a gente e contar qual é a sua área.',
     ],
     opcoes: convite,
   },
   convite: {
     falas: [
-      'Quer ser avisado(a) quando a trIA abrir? O contato é pelo formulário da lista de espera.',
+      'Quer conhecer a trIA ou levá-la para a sua escola ou curso? O contato é pelo formulário.',
       'O que você respondeu aqui não fica salvo.',
     ],
     opcoes: convite,
@@ -157,7 +157,7 @@ export const roteiro: Record<string, Passo> = {
   gestao: {
     falas: [
       'Com a trIA, cada professor monta o próprio simulado, e a escola recebe material com gabarito, resolução e fonte à vista.',
-      'Você pode deixar o contato da escola na lista de espera.',
+      'Você pode deixar o contato da escola ou do curso pelo formulário.',
     ],
     opcoes: convite,
   },
@@ -189,7 +189,7 @@ export const roteiro: Record<string, Passo> = {
     falas: ['Ajudo em mais alguma coisa?'],
     opcoes: [
       { rotulo: 'Tenho outra dúvida', vai: 'duvidas' },
-      { rotulo: 'Entrar na lista de espera', acao: 'formulario' },
+      { rotulo: 'Falar com a trIA', acao: 'formulario' },
       { rotulo: 'Era só isso', acao: 'encerrar' },
     ],
   },
@@ -200,7 +200,7 @@ export const roteiro: Record<string, Passo> = {
       { rotulo: 'Como sei se uma questão está correta?', duvida: 'correta' },
       { rotulo: 'Quais áreas a trIA cobre?', duvida: 'areas' },
       { rotulo: 'Já posso usar?', duvida: 'usar' },
-      { rotulo: 'Entrar na lista de espera', acao: 'formulario' },
+      { rotulo: 'Falar com a trIA', acao: 'formulario' },
     ],
   },
 };

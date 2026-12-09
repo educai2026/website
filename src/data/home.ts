@@ -15,9 +15,9 @@ export const andamento: { t: string; estado: string; d: string; mais?: string }[
     mais: 'De cada questão lemos enunciado, alternativas, figuras e gabarito, com a habilidade da Matriz de Referência e a alternativa errada mais marcada pelos candidatos, segundo os dados públicos do INEP.',
   },
   {
-    t: 'Primeiro teste em Química',
-    estado: 'Em teste interno',
-    d: 'As sugestões começam por Química, com o formato medido em questões reais do ENEM. Ainda não passaram pela revisão de professores, e a qualidade ainda não foi medida.',
+    t: 'Química e Física em funcionamento',
+    estado: 'Em piloto',
+    d: 'As sugestões já funcionam em Química e Física, com o formato medido em questões reais do ENEM. Cada uma chega com o estado de verificação à vista, e a revisão final é sempre do professor.',
   },
   {
     t: 'Conferência antes de chegar a você',
@@ -26,8 +26,8 @@ export const andamento: { t: string; estado: string; d: string; mais?: string }[
   },
   {
     t: 'Onde você vai montar o simulado',
-    estado: 'Em construção',
-    d: 'A base do sistema em que você vai entrar, revisar e guardar seus simulados começou a ser construída. Ainda não há cadastro nem acesso.',
+    estado: 'Em piloto',
+    d: 'A plataforma em que você vai entrar, revisar e guardar seus simulados já está em uso, em piloto fechado, com professores de uma instituição de ensino. O cadastro aberto ainda não existe.',
   },
 ];
 
