@@ -1,10 +1,10 @@
 # Site da trIA
 
-Landing page estática (Astro) publicada no GitHub Pages em https://educai2026.github.io/website/.
+Landing page estática (Astro) publicada no GitHub Pages em https://triaedu.com.br/.
 A identidade completa está em `trIA-identidade-visual/` (fonte da verdade; não editar os arquivos oficiais).
 
 ## Comandos
-- `npm run dev` · `npm run build` · `npm run preview` (o site usa `base: '/website'`, abra `/website/`)
+- `npm run dev` · `npm run build` · `npm run preview` (abra `/`)
 - Deploy: workflow `.github/workflows/deploy.yml` ao dar push na `main` (Node 24).
 - `PUBLIC_MOCKUP=1 npm run build`: versão para compartilhar como página única (sem favicon/SEO e sem botão de imprimir).
 
@@ -48,7 +48,7 @@ A identidade completa está em `trIA-identidade-visual/` (fonte da verdade; não
 - **O merge na `main` publica o site** (deploy automático no GitHub Pages). Por isso o merge é sempre do Thiago.
 
 ## Autonomia
-O Claude vai até a PR sozinho quando `npm run build` passa e a página foi aberta e conferida no navegador (`npm run preview`, em `/website/`), em: ajuste de visual dentro das regras da marca, correção de bug, texto dentro do tom de voz, refatoração sem mudança visível, documentação.
+O Claude vai até a PR sozinho quando `npm run build` passa e a página foi aberta e conferida no navegador (`npm run preview`, em `/`), em: ajuste de visual dentro das regras da marca, correção de bug, texto dentro do tom de voz, refatoração sem mudança visível, documentação.
 
 **Lista de parada — a única.** Nestes casos abre a PR e **não pede o merge**, esperando o Thiago:
 - publicar nome ou foto de pessoa em `src/data/equipe.ts` sem autorização dela registrada;
