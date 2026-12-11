@@ -4,7 +4,7 @@
 import { questoes, AREAS, NIVEIS, LETRAS } from '../data/questoes';
 import { rico } from '../lib/formula';
 import { icone } from '../lib/icones';
-import { MOCKUP } from '../config';
+import { MOCKUP, FORM_URL } from '../config';
 import Logo from './Logo.astro';
 import '../styles/katex.css';
 import '../styles/demo.css';
@@ -210,6 +210,9 @@ const total = questoes.length;
           <span>Ver folha para impressão</span>
         </button>
         <p class="sm-nota">Folha A4 só em preto, pensada para a copiadora da escola.</p>
+        <p class="sm-cta" hidden>
+          Gostou? <a href={FORM_URL} target="_blank" rel="noopener">Entre na lista de espera<span class="sr"> (abre o formulário em nova aba)</span></a> e seja avisado quando abrirmos.
+        </p>
       </div>
     </aside>
   </div>

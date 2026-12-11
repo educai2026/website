@@ -1,0 +1,43 @@
+---
+// Prévia animada da abertura: uma questão de exemplo que ganha gabarito, resolução e fonte,
+// e fica "pendente" até a revisão do professor. Estados ilustrativos, como na demonstração.
+import { questoes, LETRAS } from '../data/questoes';
+import { rico } from '../lib/formula';
+import { icone } from '../lib/icones';
+import '../styles/katex.css';
+
+const q = questoes[0];
+---
+
+<aside class="previa" data-previa data-etapa="0" aria-label="Exemplo ilustrativo de uma questão sugerida">
+  <p class="previa-meta">{q.disciplina} · {q.assunto} · {q.hab}</p>
+  <div class="previa-enun" set:html={rico(q.enunciado[0])} />
+  <ol class="previa-alts">
+    {q.alternativas.slice(0, 3).map((a, j) => (
+      <li class:list={{ certa: j === q.gabarito }}>
+        <span class="bola" aria-hidden="true">{LETRAS[j]}</span>
+        <span set:html={rico(a)} />
+      </li>
+    ))}
+  </ol>
+  <ul class="previa-estados">
+    <li class="e1"><span class="selo selo-ok"><Fragment set:html={icone('verificado', 16)} />Gabarito: {LETRAS[q.gabarito]}</span></li>
+    <li class="e2"><span class="selo selo-fonte"><Fragment set:html={icone('fonte', 16)} />Fonte citada</span></li>
+    <li class="e3 pend"><span class="selo selo-pend"><Fragment set:html={icone('pendente', 16)} />Pendente: aguarda a sua revisão</span></li>
+    <li class="e4 revisada"><span class="selo selo-ok"><Fragment set:html={icone('feito', 16)} />Revisada por você, no simulado</span></li>
+  </ul>
+  <p class="previa-nota">Exemplo de interface: os estados são ilustrativos.</p>
+</aside>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-previa]');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let e = 0;
+    setInterval(() => {
+      e = (e + 1) % 5;
+      el.dataset.etapa = String(e);
+    }, 1800);
+  } else if (el) {
+    el.dataset.etapa = '3';
+  }
+</script>
