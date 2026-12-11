@@ -10,6 +10,7 @@ import { questoes } from '../data/questoes';
 import { icone } from '../lib/icones';
 import '../styles/pagina.css';
 import Logo from '../components/Logo.astro';
+import HeroPrevia from '../components/HeroPrevia.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const inicio = MOCKUP ? '#topo' : `${base}/`;
@@ -38,22 +39,23 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
     <section class="hero">
       <div class="wrap">
         <span class="linha-azul" aria-hidden="true"></span>
-        <h1>Questões e simulados no padrão ENEM, criados <span class="junto">com o <span class="bloco">professor</span>.</span></h1>
+        <h1>Simulados no padrão ENEM, montados <span class="junto">por <span class="bloco">você</span>.</span></h1>
         <div class="hero-base">
           <div>
             <p class="hero-sub">
-              Você escolhe a habilidade, revisa cada questão e monta o simulado. A trIA sugere, mostra o
-              gabarito e avisa o que ainda falta conferir.
+              Você escolhe a habilidade, a trIA sugere questões com gabarito, resolução e fonte à vista, e avisa o
+              que ainda falta conferir. Você ajusta, decide e imprime.
             </p>
             <p class="hero-nota">Em piloto com professores de uma instituição de ensino. A demonstração traz Matemática e Ciências da Natureza; as sugestões já funcionam em Química e Física.</p>
           </div>
           <div class="acoes">
-            <a class="btn btn-solido" href="#demo">Testar a demonstração</a>
-            <a class="btn btn-contorno" href={FORM_URL} target="_blank" rel="noopener">
-              Falar com a trIA<span class="sr"> (abre o formulário em nova aba)</span>
+            <a class="btn btn-solido" href={FORM_URL} target="_blank" rel="noopener" data-cta="hero">
+              Entrar na lista de espera<span class="sr"> (abre o formulário em nova aba)</span>
             </a>
+            <a class="btn btn-contorno" href="#demo">Testar a demonstração</a>
           </div>
         </div>
+        <HeroPrevia />
       </div>
     </section>
 
@@ -66,6 +68,11 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
             ver a folha. Nada do que você fizer aqui é salvo ou enviado.
           </p>
         </div>
+        <ol class="guia" data-guia aria-label="Três passos da demonstração">
+          <li><span aria-hidden="true">1</span>Escolha as questões</li>
+          <li><span aria-hidden="true">2</span>Revise e ajuste</li>
+          <li><span aria-hidden="true">3</span>Monte e veja a folha</li>
+        </ol>
         <Demo />
       </div>
     </section>
@@ -82,6 +89,10 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
             </li>
           ))}
         </ol>
+        <p class="cta-linha">
+          Quer testar com as suas turmas?
+          <a href={FORM_URL} target="_blank" rel="noopener">Entre na lista de espera<span class="sr"> (abre o formulário em nova aba)</span></a>
+        </p>
       </div>
     </section>
 
@@ -193,10 +204,10 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
     <section class="chamada no-escuro" id="lista" aria-labelledby="lista-t">
       <div class="wrap">
         <span class="linha-azul" aria-hidden="true"></span>
-        <h2 id="lista-t">Quer conhecer a trIA?</h2>
-        <p>Deixe seu contato e conte onde você ensina. Falamos com você.</p>
-        <a class="btn btn-claro" href={FORM_URL} target="_blank" rel="noopener">
-          Falar com a trIA<span class="sr"> (abre o formulário em nova aba)</span>
+        <h2 id="lista-t">Seja avisado quando a trIA abrir para você</h2>
+        <p>O cadastro aberto ainda não existe. Deixe seu contato e conte onde você ensina: falamos com você, e você pode entrar no piloto.</p>
+        <a class="btn btn-claro" href={FORM_URL} target="_blank" rel="noopener" data-cta="final">
+          Entrar na lista de espera<span class="sr"> (abre o formulário em nova aba)</span>
         </a>
       </div>
     </section>
@@ -214,6 +225,12 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
     </div>
   </footer>
 
+  <div class="barra-cta" data-barra-cta hidden>
+    <a class="btn btn-solido" href={FORM_URL} target="_blank" rel="noopener">
+      Entrar na lista de espera<span class="sr"> (abre o formulário em nova aba)</span>
+    </a>
+  </div>
+
   <Atendimento />
 </Base>
 
@@ -223,4 +240,23 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
   const marcar = () => topo?.classList.toggle('rolou', window.scrollY > 8);
   marcar();
   window.addEventListener('scroll', marcar, { passive: true });
+
+  // barra de chamada fixa (só em telas estreitas): aparece depois da abertura e some junto da chamada final
+  const barra = document.querySelector<HTMLElement>('[data-barra-cta]');
+  const hero = document.querySelector('.hero');
+  const final = document.querySelector('#lista');
+  if (barra && hero && final) {
+    let hero_fora = false, final_dentro = false;
+    const mostrar = () => { barra.hidden = !(hero_fora && !final_dentro); };
+    new IntersectionObserver(([e]) => { hero_fora = !e.isIntersecting; mostrar(); }).observe(hero);
+    new IntersectionObserver(([e]) => { final_dentro = e.isIntersecting; mostrar(); }).observe(final);
+  }
+
+  // "Como funciona": o passo que está na tela ganha o fio azul
+  const passos = document.querySelectorAll<HTMLElement>('.passos li');
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.target.classList.toggle('no-foco', e.isIntersecting)),
+    { rootMargin: '-35% 0px -35% 0px' },
+  );
+  passos.forEach((li) => io.observe(li));
 </script>

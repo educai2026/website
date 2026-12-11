@@ -112,3 +112,50 @@
 .mais { margin-top: 10px; }
 .mais summary { cursor: pointer; color: var(--tria-azul); font-size: var(--tam-m, 0.875rem); }
 .mais p { margin-top: 8px; color: var(--tria-texto-2); }
+
+/* prévia animada da abertura */
+.hero > .wrap { display: grid; gap: 0 56px; }
+.hero > .wrap > .linha-azul, .hero > .wrap > h1, .hero > .wrap > .hero-base { grid-column: 1; }
+.previa { margin-top: 32px; background: #fff; border: 1px solid var(--tria-linha); border-radius: 8px; padding: 20px; font-size: 0.9375rem; }
+.previa-meta { font-size: 0.8125rem; font-weight: 700; color: var(--tria-texto-2); }
+.previa-enun { margin-top: 8px; font-family: var(--f-questao); font-size: 1rem; }
+.previa-alts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-family: var(--f-questao); }
+.previa-alts li { display: flex; gap: 10px; padding: 6px 8px; border-radius: var(--raio); transition: background-color .3s; }
+.previa-alts .bola { font-family: var(--f-marca); font-weight: 800; color: var(--tria-azul); }
+.previa[data-etapa='1'] .previa-alts .certa, .previa[data-etapa='2'] .previa-alts .certa,
+.previa[data-etapa='3'] .previa-alts .certa, .previa[data-etapa='4'] .previa-alts .certa { background: var(--tria-nevoa); }
+.previa-estados { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; min-height: 5.5rem; align-content: start; }
+.previa-estados li { opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; position: absolute; visibility: hidden; }
+.previa-estados { position: relative; }
+.previa[data-etapa='1'] .e1, .previa[data-etapa='2'] .e1, .previa[data-etapa='3'] .e1, .previa[data-etapa='4'] .e1,
+.previa[data-etapa='2'] .e2, .previa[data-etapa='3'] .e2, .previa[data-etapa='4'] .e2,
+.previa[data-etapa='3'] .e3, .previa[data-etapa='4'] .e4 { position: static; visibility: visible; opacity: 1; transform: none; }
+.previa[data-etapa='4'] .e3 { display: none; }
+.previa-nota { margin-top: 10px; font-size: 0.8125rem; color: var(--tria-texto-2); }
+@media (min-width: 960px) {
+  .hero > .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+  .hero > .wrap > .previa { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: center; }
+}
+
+/* guia de passos da demonstração */
+.guia { list-style: none; margin: 0 0 clamp(16px, 2.4vw, 24px); padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--tria-claro-2); font-weight: 700; font-size: 0.9375rem; }
+.guia li { display: flex; align-items: center; gap: 10px; opacity: .75; transition: opacity .2s; }
+.guia li span { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 0.8125rem; }
+.guia li.atual, .guia li.feito { opacity: 1; color: #fff; }
+.guia li.atual span { background: #fff; color: var(--tria-marinho); border-color: #fff; }
+.guia li.feito span { background: var(--tria-azul); border-color: var(--tria-azul); color: #fff; }
+.sm-cta { margin-top: 12px; font-size: 0.9375rem; font-weight: 700; }
+
+/* chamadas de conversão */
+.cta-linha { margin-top: clamp(24px, 3vw, 36px); font-weight: 700; }
+.cta-linha a { margin-left: 6px; }
+.barra-cta { position: fixed; inset: auto 0 0 0; z-index: 30; padding: 10px var(--pad); background: var(--tria-papel); border-top: 1px solid var(--tria-linha); }
+.barra-cta[hidden] { display: none; }
+.barra-cta .btn { width: 100%; }
+@media (min-width: 960px) { .barra-cta { display: none; } }
+
+/* passo em foco e microinterações */
+.passos li { transition: border-color .25s; }
+.passos li.no-foco { border-top-color: var(--tria-azul); }
+.btn:active { transform: translateY(1px); }
+.chip:active { transform: translateY(1px); }
