@@ -9,6 +9,7 @@ import { passos, andamento, compromissos } from '../data/home';
 import { questoes } from '../data/questoes';
 import { icone } from '../lib/icones';
 import '../styles/pagina.css';
+import '../styles/vivo.css';
 import Logo from '../components/Logo.astro';
 import HeroPrevia from '../components/HeroPrevia.astro';
 
@@ -19,9 +20,10 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
 ---
 
 <Base>
+  <div class="progresso" aria-hidden="true"></div>
   <header class="topo" id="topo">
     <div class="wrap topo-in">
-      <a class="topo-logo" href={inicio} aria-label="trIA, início da página"><Logo /></a>
+      <a class="topo-logo" href={inicio} aria-label="trIA, início da página"><Logo variante="negativo" /></a>
       <nav class="topo-nav" aria-label="Seções">
         <a href="#demo">Demonstração</a>
         <a href="#como">Como funciona</a>
@@ -37,6 +39,7 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
 
   <main id="conteudo">
     <section class="hero">
+      <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap">
         <span class="linha-azul" aria-hidden="true"></span>
         <h1>Simulados no padrão ENEM, montados <span class="junto">por <span class="bloco">você</span>.</span></h1>
@@ -46,6 +49,7 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
               Você escolhe a habilidade, a trIA sugere questões com gabarito, resolução e fonte à vista, e avisa o
               que ainda falta conferir. Você ajusta, decide e imprime.
             </p>
+            <p class="rota" aria-hidden="true"><span data-rota data-frases="Escolha a habilidade.|Revise o gabarito.|Ajuste o texto.|Imprima a folha A4."></span><b class="cursor"></b></p>
             <p class="hero-nota">Em piloto com professores de uma instituição de ensino. A demonstração traz Matemática e Ciências da Natureza; as sugestões já funcionam em Química e Física.</p>
           </div>
           <div class="acoes">
@@ -58,6 +62,17 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
         <HeroPrevia />
       </div>
     </section>
+
+    <div class="fita" aria-hidden="true">
+      <div class="fita-trilho">
+        {[0, 1].map(() => (
+          <ul>
+            <li>Gabarito à vista</li><li>Resolução passo a passo</li><li>Fonte citada</li><li>Pendente até você revisar</li>
+            <li>Você edita o texto</li><li>Folha A4 para a copiadora</li><li>Química e Física em piloto</li>
+          </ul>
+        ))}
+      </div>
+    </div>
 
     <section class="palco no-escuro" id="demo" aria-labelledby="demo-t">
       <div class="wrap">
@@ -141,7 +156,7 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
 
     <section class="sec" aria-labelledby="nome-t">
       <div class="wrap nome-grid">
-        <div class="nome-logo"><Logo variante="rotulos" /></div>
+        <div class="nome-logo"><div class="papel"><Logo variante="rotulos" /></div></div>
         <div class="nome-texto">
           <h2 id="nome-t">Por que trIA</h2>
           <p>
@@ -215,7 +230,7 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
 
   <footer class="rodape">
     <div class="wrap rodape-in">
-      <Logo />
+      <Logo variante="negativo" />
       <p class="rodape-frase">Inteligência para criar. Clareza para ensinar. Autonomia para transformar.</p>
       <p class="rodape-mini">
         © {ano} trIA. ENEM é um exame do INEP; a trIA não é afiliada ao INEP.
@@ -233,6 +248,10 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
 
   <Atendimento />
 </Base>
+
+<script>
+  import '../scripts/vivo.ts';
+</script>
 
 <script>
   // fio sob o topo depois que a página rola

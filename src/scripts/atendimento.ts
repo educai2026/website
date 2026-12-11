@@ -14,8 +14,32 @@ function iniciar(painel: HTMLElement, lancador: HTMLButtonElement) {
   let quemAbriu: HTMLElement = lancador;
 
   const rolar = () => { log.scrollTop = log.scrollHeight; };
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dorme = (ms: number) => new Promise((r) => setTimeout(r, calmo ? 0 : ms));
+  // tudo que entra na conversa passa por uma fila: o bot "digita" antes de cada fala e a ordem se mantém
+  let fila: Promise<unknown> = Promise.resolve();
+  const enfileirar = (fn: () => void | Promise<void>) => { fila = fila.then(fn); };
+
+  async function digitando(texto: string) {
+    const d = document.createElement('div');
+    d.className = 'at-digitando';
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<i></i><i></i><i></i>';
+    log.append(d);
+    rolar();
+    await dorme(Math.min(450 + texto.length * 7, 1300));
+    d.remove();
+  }
 
   function fala(texto: string, de: 'bot' | 'eu') {
+    enfileirar(async () => {
+      if (de === 'bot') await digitando(texto);
+      falaAgora(texto, de);
+      rolar();
+    });
+  }
+
+  function falaAgora(texto: string, de: 'bot' | 'eu') {
     const p = document.createElement('p');
     p.className = `at-msg ${de}`;
     p.textContent = texto;
@@ -37,6 +61,10 @@ function iniciar(painel: HTMLElement, lancador: HTMLButtonElement) {
   }
 
   function mostrarOpcoes(opcoes: Opcao[]) {
+    enfileirar(() => { mostrarOpcoesAgora(opcoes); rolar(); });
+  }
+
+  function mostrarOpcoesAgora(opcoes: Opcao[]) {
     if (opcoes.length === 0) return;
     const grupo = document.createElement('div');
     grupo.className = 'at-opcoes';
@@ -71,7 +99,6 @@ function iniciar(painel: HTMLElement, lancador: HTMLButtonElement) {
     if (!p) return;
     p.falas.forEach((f) => fala(f, 'bot'));
     mostrarOpcoes(p.opcoes);
-    rolar();
   }
 
   function responderDuvida(id: string) {
@@ -133,6 +160,7 @@ function iniciar(painel: HTMLElement, lancador: HTMLButtonElement) {
 
   function abrir(origem: HTMLElement) {
     quemAbriu = origem;
+    dispensar();
     painel.hidden = false;
     lancador.hidden = true;
     lancador.setAttribute('aria-expanded', 'true');
@@ -150,6 +178,52 @@ function iniciar(painel: HTMLElement, lancador: HTMLButtonElement) {
     lancador.setAttribute('aria-expanded', 'false');
     if (devolverFoco) (quemAbriu.isConnected ? quemAbriu : lancador).focus();
   }
+
+  /* convite proativo: aparece uma vez, depois de um tempo ou de uma boa parte da página, e na saída */
+  const teaser = document.querySelector<HTMLElement>('.at-teaser')!;
+  const aviso = lancador.querySelector<HTMLElement>('.at-aviso')!;
+  let convidou = false;
+  let saiu = false;
+
+  function dispensar() { teaser.hidden = true; aviso.hidden = true; }
+
+  function convidar(texto: string, botoes: { rotulo: string; href?: string; acao?: () => void; prim?: boolean }[]) {
+    if (convidou || !painel.hidden) return;
+    convidou = true;
+    teaser.querySelector('.at-teaser-txt')!.textContent = texto;
+    const grupo = teaser.querySelector('.at-teaser-bts')!;
+    grupo.replaceChildren();
+    for (const b of botoes) {
+      const el = document.createElement(b.href ? 'a' : 'button') as HTMLAnchorElement & HTMLButtonElement;
+      el.textContent = b.rotulo;
+      if (b.href) { el.href = b.href; el.target = '_blank'; el.rel = 'noopener'; }
+      else el.type = 'button';
+      if (b.prim) el.classList.add('prim');
+      el.addEventListener('click', () => { dispensar(); b.acao?.(); });
+      grupo.append(el);
+    }
+    teaser.hidden = false;
+    aviso.hidden = false;
+  }
+
+  teaser.querySelector('.at-teaser-x')!.addEventListener('click', dispensar);
+
+  const convidarInicio = () => convidar('Oi! Quer ver, na prática, como montar um simulado?', [
+    { rotulo: 'Ver a demonstração', prim: true, acao: () => document.querySelector('#demo')?.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' }) },
+    { rotulo: 'Conversar', acao: () => abrir(lancador) },
+  ]);
+  setTimeout(convidarInicio, 9000);
+  addEventListener('scroll', () => { if (scrollY > innerHeight * 1.6) convidarInicio(); }, { passive: true });
+  // mouse saindo pelo topo da janela (só com mouse): um último convite
+  document.addEventListener('mouseleave', (e) => {
+    if (saiu || e.clientY > 0 || !matchMedia('(hover: hover)').matches) return;
+    saiu = true;
+    convidou = false; // a saída pode substituir o convite de início se ainda não foi aberto
+    convidar('Antes de sair: quer ser avisado quando a trIA abrir para você?', [
+      { rotulo: 'Entrar na lista de espera', prim: true, href: FORM_URL },
+      { rotulo: 'Tirar uma dúvida', acao: () => abrir(lancador) },
+    ]);
+  });
 
   document.addEventListener('click', (e) => {
     const alvo = (e.target as Element).closest<HTMLElement>('[data-abrir-atendimento]');
