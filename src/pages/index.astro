@@ -11,7 +11,7 @@ import { icone } from '../lib/icones';
 import '../styles/pagina.css';
 import '../styles/vivo.css';
 import Logo from '../components/Logo.astro';
-import HeroPrevia from '../components/HeroPrevia.astro';
+import HeroFolha from '../components/HeroFolha.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const inicio = MOCKUP ? '#topo' : `${base}/`;
@@ -59,7 +59,30 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
             <a class="btn btn-contorno" href="#demo">Testar a demonstração</a>
           </div>
         </div>
-        <HeroPrevia />
+        <HeroFolha />
+      </div>
+    </section>
+
+    <section class="caminhos" aria-labelledby="cam-t">
+      <div class="wrap">
+        <h2 id="cam-t">Por onde você quer começar?</h2>
+        <ul class="cam-lista">
+          <li>
+            <h3>Sou professor(a)</h3>
+            <p>Escolha as questões, revise o gabarito e veja a folha. Nada do que você fizer é salvo.</p>
+            <a class="cam-link" href="#demo">Testar a demonstração</a>
+          </li>
+          <li>
+            <h3>Sou da coordenação ou da gestão</h3>
+            <p>Cada professor monta o próprio simulado, e a escola recebe material com gabarito, resolução e fonte à vista.</p>
+            <a class="cam-link" href={FORM_URL} target="_blank" rel="noopener">Falar sobre a minha escola<span class="sr"> (abre o formulário em nova aba)</span></a>
+          </li>
+          <li>
+            <h3>Quero entender melhor</h3>
+            <p>Veja o caminho em três passos e o que já foi construído, com o que ainda falta conferir.</p>
+            <a class="cam-link" href="#como">Ver como funciona</a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -104,6 +127,16 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
             </li>
           ))}
         </ol>
+        <table class="divisao">
+          <caption class="sr">O que a trIA faz e o que fica com você</caption>
+          <thead><tr><th scope="col">A trIA</th><th scope="col">Você</th></tr></thead>
+          <tbody>
+            <tr><td>Sugere questões da habilidade que você pediu.</td><td>Escolhe quais entram na prova.</td></tr>
+            <tr><td>Mostra gabarito, resolução e fonte.</td><td>Confere o gabarito antes de usar.</td></tr>
+            <tr><td>Marca como pendente o que ainda não foi verificado.</td><td>Decide quando uma questão está pronta.</td></tr>
+            <tr><td>Monta a folha A4 em preto, para a copiadora.</td><td>Ajusta o texto, assina e imprime.</td></tr>
+          </tbody>
+        </table>
         <p class="cta-linha">
           Quer testar com as suas turmas?
           <a href={FORM_URL} target="_blank" rel="noopener">Entre na lista de espera<span class="sr"> (abre o formulário em nova aba)</span></a>
