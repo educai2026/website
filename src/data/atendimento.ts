@@ -56,6 +56,7 @@ export const duvidas: Duvida[] = [
     resposta:
       'Das provas oficiais do 2º dia, de 2017 a 2025, lidas direto do PDF publicado pelo INEP. Cada questão guarda a prova e a página de onde veio. O que a leitura não garante vai para uma pessoa conferir, e essa conferência ainda está em andamento.',
     chaves: ['referencia', 'referencias', 'origem', 'oficiais', 'provas', 'anteriores', 'antigas', 'banco', 'acervo', 'anos'],
+    naPagina: true,
   },
   {
     id: 'conferencia',
@@ -69,6 +70,7 @@ export const duvidas: Duvida[] = [
     pergunta: 'Dá para imprimir o simulado?',
     resposta: 'Dá. O simulado sai em folha A4, só em preto, pensada para a copiadora da escola.',
     chaves: ['imprimir', 'impressao', 'xerox', 'copiadora', 'pdf', 'papel', 'folha', 'impresso'],
+    naPagina: true,
   },
   {
     id: 'usar',

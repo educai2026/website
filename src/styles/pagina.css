@@ -113,28 +113,13 @@
 .mais summary { cursor: pointer; color: var(--tria-azul); font-size: var(--tam-m, 0.875rem); }
 .mais p { margin-top: 8px; color: var(--tria-texto-2); }
 
-/* prévia animada da abertura */
+/* abertura: coluna do texto e folha ao lado */
 .hero > .wrap { display: grid; gap: 0 56px; }
 .hero > .wrap > .linha-azul, .hero > .wrap > h1, .hero > .wrap > .hero-base { grid-column: 1; }
-.previa { margin-top: 32px; background: #fff; border: 1px solid var(--tria-linha); border-radius: 8px; padding: 20px; font-size: 0.9375rem; }
-.previa-meta { font-size: 0.8125rem; font-weight: 700; color: var(--tria-texto-2); }
-.previa-enun { margin-top: 8px; font-family: var(--f-questao); font-size: 1rem; }
-.previa-alts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-family: var(--f-questao); }
-.previa-alts li { display: flex; gap: 10px; padding: 6px 8px; border-radius: var(--raio); transition: background-color .3s; }
-.previa-alts .bola { font-family: var(--f-marca); font-weight: 800; color: var(--tria-azul); }
-.previa[data-etapa='1'] .previa-alts .certa, .previa[data-etapa='2'] .previa-alts .certa,
-.previa[data-etapa='3'] .previa-alts .certa, .previa[data-etapa='4'] .previa-alts .certa { background: var(--tria-nevoa); }
-.previa-estados { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; min-height: 5.5rem; align-content: start; }
-.previa-estados li { opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; position: absolute; visibility: hidden; }
-.previa-estados { position: relative; }
-.previa[data-etapa='1'] .e1, .previa[data-etapa='2'] .e1, .previa[data-etapa='3'] .e1, .previa[data-etapa='4'] .e1,
-.previa[data-etapa='2'] .e2, .previa[data-etapa='3'] .e2, .previa[data-etapa='4'] .e2,
-.previa[data-etapa='3'] .e3, .previa[data-etapa='4'] .e4 { position: static; visibility: visible; opacity: 1; transform: none; }
-.previa[data-etapa='4'] .e3 { display: none; }
-.previa-nota { margin-top: 10px; font-size: 0.8125rem; color: var(--tria-texto-2); }
+.folha-hero { margin-top: 32px; }
 @media (min-width: 960px) {
-  .hero > .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
-  .hero > .wrap > .previa { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: center; }
+  .hero > .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+  .hero > .wrap > .folha-hero { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: center; }
 }
 
 /* guia de passos da demonstração */

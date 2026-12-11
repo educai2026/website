@@ -1,0 +1,46 @@
+---
+// Abertura: a folha A4 que sai da trIA, em preto, pensada para a copiadora da escola.
+// Questões e gabarito vêm da demonstração (exemplo ilustrativo); a folha se monta aos poucos.
+import { questoes, LETRAS } from '../data/questoes';
+import { rico } from '../lib/formula';
+import Logo from './Logo.astro';
+
+const lista = [questoes.find((q) => q.area === 'mat')!, questoes.find((q) => q.area === 'cn')!];
+---
+
+<aside class="folha-hero" data-folha-hero data-etapa="0" aria-label="Exemplo ilustrativo de folha de simulado, pronta para imprimir">
+  <div class="fh-papel">
+    <div class="fh-cab e1">
+      <Logo variante="preto" />
+      <div><strong>Simulado 1</strong><span>Matemática e Ciências da Natureza</span></div>
+    </div>
+    <p class="fh-campos e1"><span>Nome:</span><span>Turma:</span><span>Data:</span></p>
+    {lista.map((q, i) => (
+      <div class:list={['fh-q', `e${i + 2}`]}>
+        <p class="fh-n">{i + 1}.</p>
+        <div>
+          <div class="fh-enun" set:html={rico(q.enunciado[0])} />
+          <ol class="fh-alts">
+            {q.alternativas.slice(0, 3).map((a, j) => (
+              <li><b>{LETRAS[j]}</b> <span set:html={rico(a)} /></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    ))}
+    <p class="fh-gab e4">Gabarito: {lista.map((q, i) => `${i + 1}-${LETRAS[q.gabarito]}`).join('  ')}</p>
+  </div>
+  <p class="fh-selo e5"><span>A4 · só preto · pronta para a copiadora</span></p>
+  <p class="fh-nota">Exemplo de interface: a folha e o gabarito são ilustrativos.</p>
+</aside>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-folha-hero]');
+  if (el) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) el.dataset.etapa = '5';
+    else {
+      let e = 0;
+      setInterval(() => { e = (e + 1) % 7; el.dataset.etapa = String(Math.min(e, 5)); }, 1500);
+    }
+  }
+</script>

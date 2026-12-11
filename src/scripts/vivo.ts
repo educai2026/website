@@ -54,9 +54,8 @@ if (rota) {
   }
 }
 
-/* aurora e prévia reagem ao mouse (só com mouse de verdade) */
+/* aurora reage ao mouse (só com mouse de verdade) */
 const hero = document.querySelector<HTMLElement>('.hero');
-const previa = document.querySelector<HTMLElement>('.previa');
 if (hero && !calmo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   hero.addEventListener('pointermove', (e) => {
     const r = hero.getBoundingClientRect();
@@ -65,8 +64,5 @@ if (hero && !calmo && matchMedia('(hover: hover) and (pointer: fine)').matches) 
     aura?.querySelectorAll<HTMLElement>('i').forEach((b, i) => {
       b.style.translate = `${x * (30 + i * 20)}px ${y * (30 + i * 20)}px`;
     });
-    previa?.style.setProperty('--rx', `${x * 8}deg`);
-    previa?.style.setProperty('--ry', `${-y * 8}deg`);
   });
-  hero.addEventListener('pointerleave', () => { previa?.style.setProperty('--rx', '0deg'); previa?.style.setProperty('--ry', '0deg'); });
 }
