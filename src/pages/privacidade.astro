@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/pagina.css';
-import { FORM_URL, PRIVACIDADE } from '../config';
+import { WHATSAPP_URL, PRIVACIDADE } from '../config';
 import Logo from '../components/Logo.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { responsavel, email } = PRIVACIDADE;
 ---
 
-<Base titulo="Privacidade · trIA" descricao="Como a trIA trata os dados do formulário de contato: o que é coletado, para quê e como pedir a remoção.">
+<Base titulo="Privacidade · trIA" descricao="Como a trIA trata os dados de contato: o que é coletado, para quê e como pedir a remoção.">
   <header class="topo">
     <div class="wrap topo-in">
       <a class="topo-logo" href={`${base}/`} aria-label="trIA, início"><Logo /></a>
@@ -18,7 +18,7 @@ const { responsavel, email } = PRIVACIDADE;
     <div class="wrap">
       <span class="linha-azul" aria-hidden="true"></span>
       <h1>Privacidade</h1>
-      <p class="lead">Como a trIA trata os dados de quem entra em contato pelo formulário.</p>
+      <p class="lead">Como a trIA trata os dados de quem entra em contato por WhatsApp ou e-mail.</p>
 
       <h2>O que este site coleta</h2>
       <p>
@@ -28,9 +28,9 @@ const { responsavel, email } = PRIVACIDADE;
 
       <h2>Como o contato chega até nós</h2>
       <p>
-        Os dados chegam até nós quando você preenche o <a href={FORM_URL} target="_blank" rel="noopener">formulário de contato</a>,
-        que é um Formulário Google. O que você informa ali é o que o formulário pede, e o Google também trata esses dados
-        conforme a política dele. Se você escrever por e-mail ou WhatsApp, usamos o que você enviar para responder.
+        Os dados só chegam até nós se você escrever pelo <a href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp</a>
+        ou por e-mail. Usamos o que você enviar para responder, e o serviço que você escolher também trata esses dados
+        conforme a política dele.
       </p>
 
       <h2>Para que usamos</h2>

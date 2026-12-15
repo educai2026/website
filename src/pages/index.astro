@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
 import Atendimento from '../components/Atendimento.astro';
-import { CONTATO, FORM_URL, MOCKUP, PRIVACIDADE } from '../config';
+import { CONTATO, WHATSAPP_URL, MOCKUP, PRIVACIDADE } from '../config';
 import { equipe } from '../data/equipe';
 import { duvidas } from '../data/atendimento';
 import { passos, andamento, compromissos } from '../data/home';
@@ -31,8 +31,8 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
         <a href="#quem-somos">Quem somos</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
-      <a class="btn btn-solido btn-p" href={FORM_URL} target="_blank" rel="noopener">
-        Falar com a trIA<span class="sr"> (abre o formulário em nova aba)</span>
+      <a class="btn btn-solido btn-p" href={WHATSAPP_URL} target="_blank" rel="noopener">
+        Falar com a trIA<span class="sr"> (abre o WhatsApp em nova aba)</span>
       </a>
     </div>
   </header>
@@ -53,8 +53,8 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
             <p class="hero-nota">Em piloto com professores de uma instituição de ensino. A demonstração traz Matemática e Ciências da Natureza; as sugestões já funcionam em Química e Física.</p>
           </div>
           <div class="acoes">
-            <a class="btn btn-solido" href={FORM_URL} target="_blank" rel="noopener" data-cta="hero">
-              Entrar na lista de espera<span class="sr"> (abre o formulário em nova aba)</span>
+            <a class="btn btn-solido" href={WHATSAPP_URL} target="_blank" rel="noopener" data-cta="hero">
+              Entrar na lista pelo WhatsApp<span class="sr"> (abre o WhatsApp em nova aba)</span>
             </a>
             <a class="btn btn-contorno" href="#demo">Testar a demonstração</a>
           </div>
@@ -75,7 +75,7 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
           <li>
             <h3>Sou da coordenação ou da gestão</h3>
             <p>Cada professor monta o próprio simulado, e a escola recebe material com gabarito, resolução e fonte à vista.</p>
-            <a class="cam-link" href={FORM_URL} target="_blank" rel="noopener">Falar sobre a minha escola<span class="sr"> (abre o formulário em nova aba)</span></a>
+            <a class="cam-link" href={WHATSAPP_URL} target="_blank" rel="noopener">Falar sobre a minha escola<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
           </li>
           <li>
             <h3>Quero entender melhor</h3>
@@ -139,7 +139,7 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
         </table>
         <p class="cta-linha">
           Quer testar com as suas turmas?
-          <a href={FORM_URL} target="_blank" rel="noopener">Entre na lista de espera<span class="sr"> (abre o formulário em nova aba)</span></a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener">Entre na lista de espera<span class="sr"> (abre o WhatsApp em nova aba)</span></a>
         </p>
       </div>
     </section>
@@ -254,13 +254,12 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
       <div class="wrap">
         <span class="linha-azul" aria-hidden="true"></span>
         <h2 id="lista-t">Seja avisado quando a trIA abrir para você</h2>
-        <p>O cadastro aberto ainda não existe. Deixe seu contato e conte onde você ensina: falamos com você, e você pode entrar no piloto.</p>
-        <a class="btn btn-claro" href={FORM_URL} target="_blank" rel="noopener" data-cta="final">
-          Entrar na lista de espera<span class="sr"> (abre o formulário em nova aba)</span>
+        <p>O cadastro aberto ainda não existe. Chame no WhatsApp e conte onde você ensina: falamos com você, e você pode entrar no piloto.</p>
+        <a class="btn btn-claro" href={WHATSAPP_URL} target="_blank" rel="noopener" data-cta="final">
+          Entrar na lista pelo WhatsApp<span class="sr"> (abre o WhatsApp em nova aba)</span>
         </a>
         <p>
-          Se preferir, escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> ou chame no WhatsApp{' '}
-          <a href={`https://wa.me/${CONTATO.whatsapp}`} target="_blank" rel="noopener">{CONTATO.whatsappTexto}</a>.
+          Se preferir e-mail, escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>.
         </p>
       </div>
     </section>
@@ -279,8 +278,8 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
   </footer>
 
   <div class="barra-cta" data-barra-cta hidden>
-    <a class="btn btn-solido" href={FORM_URL} target="_blank" rel="noopener">
-      Entrar na lista de espera<span class="sr"> (abre o formulário em nova aba)</span>
+    <a class="btn btn-solido" href={WHATSAPP_URL} target="_blank" rel="noopener">
+      Entrar na lista pelo WhatsApp<span class="sr"> (abre o WhatsApp em nova aba)</span>
     </a>
   </div>
 
