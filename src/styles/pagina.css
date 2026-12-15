@@ -94,6 +94,8 @@
 .chamada .linha-azul { margin-bottom: 28px; }
 .chamada h2 { max-width: 18em; }
 .chamada p { color: var(--tria-claro-2); max-width: 34em; margin: 16px 0 28px; font-size: 1.1875rem; }
+.chamada p a { color: #fff; }
+.chamada .btn + p { margin: 24px 0 0; font-size: 1rem; }
 
 /* rodapé */
 .rodape { padding-block: 40px 96px; }

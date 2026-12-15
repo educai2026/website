@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
 import Atendimento from '../components/Atendimento.astro';
-import { FORM_URL, MOCKUP, PRIVACIDADE } from '../config';
+import { CONTATO, FORM_URL, MOCKUP, PRIVACIDADE } from '../config';
 import { equipe } from '../data/equipe';
 import { duvidas } from '../data/atendimento';
 import { passos, andamento, compromissos } from '../data/home';
@@ -152,9 +152,10 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
           A trIA é um projeto da higgs.ai, empresa de tecnologia, feito para quem ensina. O que já existe e o que
           falta está em “Em que ponto estamos”.
         </p>
-        {PRIVACIDADE.email && (
-          <p>Fale com a gente: <a href={`mailto:${PRIVACIDADE.email}`}>{PRIVACIDADE.email}</a></p>
-        )}
+        <p>
+          Fale com a gente: <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> ou pelo WhatsApp{' '}
+          <a href={`https://wa.me/${CONTATO.whatsapp}`} target="_blank" rel="noopener">{CONTATO.whatsappTexto}</a>.
+        </p>
         {equipe.length > 0 && (
           <ul class="equipe">
             {equipe.map((p) => (
@@ -198,6 +199,10 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
         <a class="btn btn-claro" href={FORM_URL} target="_blank" rel="noopener">
           Falar com a trIA<span class="sr"> (abre o formulário em nova aba)</span>
         </a>
+        <p>
+          Se preferir, escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> ou chame no WhatsApp{' '}
+          <a href={`https://wa.me/${CONTATO.whatsapp}`} target="_blank" rel="noopener">{CONTATO.whatsappTexto}</a>.
+        </p>
       </div>
     </section>
   </main>
