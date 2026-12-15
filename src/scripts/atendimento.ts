@@ -1,5 +1,5 @@
 import { duvidas, roteiro, semResposta, despedida, type Opcao } from '../data/atendimento';
-import { FORM_URL } from '../config';
+import { WHATSAPP_URL } from '../config';
 import { icone } from '../lib/icones';
 
 const painel = document.querySelector<HTMLElement>('#atendimento');
@@ -72,10 +72,10 @@ function iniciar(painel: HTMLElement, lancador: HTMLButtonElement) {
     grupo.setAttribute('aria-label', 'Opções de resposta');
     for (const op of opcoes) {
       let el: HTMLElement;
-      if (op.acao === 'formulario') {
-        // link de verdade: abre o formulário em outra aba, mesmo dentro de um quadro
+      if (op.acao === 'whatsapp') {
+        // link de verdade: abre o WhatsApp em outra aba, mesmo dentro de um quadro
         const a = document.createElement('a');
-        a.href = FORM_URL;
+        a.href = WHATSAPP_URL;
         a.target = '_blank';
         a.rel = 'noopener';
         a.innerHTML = `<span></span>${icone('fora', 16)}<span class="sr"> (abre em nova aba)</span>`;
@@ -114,8 +114,8 @@ function iniciar(painel: HTMLElement, lancador: HTMLButtonElement) {
     if (op.duvida) return responderDuvida(op.duvida);
     if (op.vai) return passo(op.vai);
     switch (op.acao) {
-      case 'formulario':
-        fala('O formulário abre em outra aba.', 'bot');
+      case 'whatsapp':
+        fala('O WhatsApp abre em outra aba.', 'bot');
         return passo('depois');
       case 'demo':
         fala('A demonstração fica na própria página. Levei você até lá.', 'bot');
@@ -220,7 +220,7 @@ function iniciar(painel: HTMLElement, lancador: HTMLButtonElement) {
     saiu = true;
     convidou = false; // a saída pode substituir o convite de início se ainda não foi aberto
     convidar('Antes de sair: quer ser avisado quando a trIA abrir para você?', [
-      { rotulo: 'Entrar na lista de espera', prim: true, href: FORM_URL },
+      { rotulo: 'Entrar na lista de espera', prim: true, href: WHATSAPP_URL },
       { rotulo: 'Tirar uma dúvida', acao: () => abrir(lancador) },
     ]);
   });

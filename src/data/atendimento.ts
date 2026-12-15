@@ -76,7 +76,7 @@ export const duvidas: Duvida[] = [
     id: 'usar',
     pergunta: 'Já posso usar?',
     resposta:
-      'Ainda não está aberta ao público. A trIA está em piloto fechado, com professores de uma instituição de ensino. Para conhecer ou levar a trIA para a sua escola ou curso, fale com a gente pelo formulário.',
+      'Ainda não está aberta ao público. A trIA está em piloto fechado, com professores de uma instituição de ensino. Para conhecer ou levar a trIA para a sua escola ou curso, fale com a gente pelo WhatsApp.',
     chaves: ['usar', 'acesso', 'acessar', 'cadastro', 'cadastrar', 'login', 'conta', 'quando', 'lancamento', 'abrir', 'disponivel', 'testar', 'comecar'],
     naPagina: true,
   },
@@ -94,7 +94,7 @@ export const duvidas: Duvida[] = [
 export const semResposta = [
   {
     chaves: ['preco', 'precos', 'custa', 'custo', 'valor', 'valores', 'pagar', 'pago', 'gratis', 'gratuito', 'gratuita', 'plano', 'planos', 'mensalidade', 'assinatura'],
-    resposta: 'Os valores ainda não estão publicados. Fale com a gente pelo formulário.',
+    resposta: 'Os valores ainda não estão publicados. Fale com a gente pelo WhatsApp.',
   },
 ];
 
@@ -102,7 +102,7 @@ export interface Opcao {
   rotulo: string;
   vai?: string; // próximo passo do roteiro
   duvida?: string; // id de uma dúvida
-  acao?: 'formulario' | 'demo' | 'encerrar';
+  acao?: 'whatsapp' | 'demo' | 'encerrar';
 }
 
 export interface Passo {
@@ -111,7 +111,7 @@ export interface Passo {
 }
 
 const convite: Opcao[] = [
-  { rotulo: 'Falar com a trIA', acao: 'formulario' },
+  { rotulo: 'Falar no WhatsApp', acao: 'whatsapp' },
   { rotulo: 'Ver a demonstração', acao: 'demo' },
   { rotulo: 'Tenho uma dúvida', vai: 'duvidas' },
 ];
@@ -151,7 +151,7 @@ export const roteiro: Record<string, Passo> = {
   },
   convite: {
     falas: [
-      'Quer conhecer a trIA ou levá-la para a sua escola ou curso? O contato é pelo formulário.',
+      'Quer conhecer a trIA ou levá-la para a sua escola ou curso? O contato é pelo WhatsApp.',
       'O que você respondeu aqui não fica salvo.',
     ],
     opcoes: convite,
@@ -159,7 +159,7 @@ export const roteiro: Record<string, Passo> = {
   gestao: {
     falas: [
       'Com a trIA, cada professor monta o próprio simulado, e a escola recebe material com gabarito, resolução e fonte à vista.',
-      'Você pode deixar o contato da escola ou do curso pelo formulário.',
+      'Você pode deixar o contato da escola ou do curso pelo WhatsApp.',
     ],
     opcoes: convite,
   },
@@ -191,7 +191,7 @@ export const roteiro: Record<string, Passo> = {
     falas: ['Ajudo em mais alguma coisa?'],
     opcoes: [
       { rotulo: 'Tenho outra dúvida', vai: 'duvidas' },
-      { rotulo: 'Falar com a trIA', acao: 'formulario' },
+      { rotulo: 'Falar no WhatsApp', acao: 'whatsapp' },
       { rotulo: 'Era só isso', acao: 'encerrar' },
     ],
   },
@@ -202,7 +202,7 @@ export const roteiro: Record<string, Passo> = {
       { rotulo: 'Como sei se uma questão está correta?', duvida: 'correta' },
       { rotulo: 'Quais áreas a trIA cobre?', duvida: 'areas' },
       { rotulo: 'Já posso usar?', duvida: 'usar' },
-      { rotulo: 'Falar com a trIA', acao: 'formulario' },
+      { rotulo: 'Falar no WhatsApp', acao: 'whatsapp' },
     ],
   },
 };

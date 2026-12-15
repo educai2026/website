@@ -13,7 +13,7 @@ A identidade completa está em `trIA-identidade-visual/` (fonte da verdade; não
 - `src/components/Demo.astro` + `src/scripts/demo.ts`: demonstração (questões, simulado, folha A4).
 - `src/data/questoes.ts`: questões de exemplo. Fórmulas entre `\(` e `\)`, renderizadas com KaTeX no build.
 - `src/components/Atendimento.astro` + `src/scripts/atendimento.ts` + `src/data/atendimento.ts`: atendimento e dúvidas.
-- `src/config.ts`: link do formulário da lista de espera (`FORM_URL`).
+- `src/config.ts`: contato mostrado no site (`CONTATO` e `WHATSAPP_URL`).
 - `src/config.ts` também tem `PRIVACIDADE` (responsável e e-mail: liga o link "Privacidade" no rodapé) e `GOATCOUNTER` (contador de visitas sem cookies). Vazios = não aparecem.
 - `src/data/equipe.ts`: pessoas listadas dentro de "Quem somos". Lista vazia = só o texto da empresa e do projeto. Só publicar nome de quem autorizou.
 - `src/pages/404.astro` e `src/pages/privacidade.astro`. Prévia de link: `public/brand/og-1200x630.png`.
@@ -42,7 +42,7 @@ O Thiago liberou o visual: tema escuro, gradientes, brilhos, aurora, revelação
 ## Demonstração e atendimento
 - Estados e taxa de similaridade da demonstração são ilustrativos, e a tela diz isso. Não remover esse aviso.
 - Questão nova: conferir as contas, usar só habilidades conferidas na Matriz de Referência do ENEM e pedir revisão de um professor.
-- O atendimento é um roteiro fixo: não chama API e não guarda respostas. Contato só pelo formulário.
+- O atendimento é um roteiro fixo: não chama API e não guarda respostas. Contato principal pelo WhatsApp (decisão do Thiago, 2026-12-15).
 - Editar o texto de uma questão sempre a devolve para "pendente".
 
 ## Git
@@ -56,7 +56,7 @@ O Claude vai até a PR sozinho quando `npm run build` passa e a página foi aber
 **Lista de parada — a única.** Nestes casos abre a PR e **não pede o merge**, esperando o Thiago:
 - publicar nome ou foto de pessoa em `src/data/equipe.ts` sem autorização dela registrada;
 - depoimento, número, preço, selo ou qualquer afirmação que não tenha sido verificada (a regra da marca vale: dizer como pendente);
-- alterar `FORM_URL`, `PRIVACIDADE` ou `GOATCOUNTER` em `src/config.ts`, ou qualquer coisa que colete dado de visitante;
+- alterar `CONTATO`, `PRIVACIDADE` ou `GOATCOUNTER` em `src/config.ts`, ou qualquer coisa que colete dado de visitante;
 - editar arquivos oficiais de `trIA-identidade-visual/` ou fugir das regras da marca;
 - mexer em `.github/workflows/deploy.yml` ou na forma de publicar;
 - questão nova ou alterada na demonstração sem revisão de professor (ela entra como "pendente").
