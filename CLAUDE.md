@@ -19,6 +19,9 @@ A identidade completa está em `trIA-identidade-visual/` (fonte da verdade; não
 - `src/pages/404.astro` e `src/pages/privacidade.astro`. Prévia de link: `public/brand/og-1200x630.png`.
 - Logos: importados direto de `trIA-identidade-visual/` com `?raw` (SVG inline), sem cópias.
 
+## Redesenho "vivo" (decisão do Thiago, 2026-12-11)
+O Thiago liberou o visual: tema escuro, gradientes, brilhos, aurora, revelação ao rolar e chat chamativo (`src/styles/vivo.css`, `src/scripts/vivo.ts`). As regras de **visual e cores** abaixo ficam superadas por isso. Continuam valendo: grafia "trIA", tom de voz, nada inventado (depoimento, número, preço, selo), estados com ícone + texto, contraste e `prefers-reduced-motion`. Logo só os arquivos oficiais (no escuro, a variante `negativo`).
+
 ## Regras da marca (valem para qualquer texto ou tela)
 - Escreva sempre **trIA** ("tr" minúsculo, "IA" maiúsculo). Nunca Tria, TRIA, TrIA.
 - O **professor é o sujeito**: "você monta, revisa, decide". Não "a trIA gera".

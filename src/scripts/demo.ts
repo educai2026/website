@@ -18,6 +18,18 @@ function iniciar(raiz: HTMLElement) {
   const prof = um<HTMLInputElement>('#sm-prof');
   const comGabarito = um<HTMLInputElement>('#fl-gab');
 
+  // guia de 3 passos acima da demonstração: acende conforme a pessoa age (nada é enviado)
+  const guia = document.querySelectorAll<HTMLElement>('[data-guia] li');
+  const feitos = new Set<number>();
+  function passo(i: number) {
+    for (let k = 0; k <= i; k++) feitos.add(k);
+    guia.forEach((li, j) => {
+      li.classList.toggle('feito', feitos.has(j));
+      li.classList.toggle('atual', j === Math.min(feitos.size, guia.length - 1) && !feitos.has(j));
+    });
+  }
+  guia[0]?.classList.add('atual');
+
   const plural = (n: number) => (n === 1 ? '1 questão' : `${n} questões`);
 
   /* filtros */
@@ -155,6 +167,8 @@ function iniciar(raiz: HTMLElement) {
     um('.sm-conta').textContent = plural(n);
     um('[data-conta-curta]').textContent = String(n);
     um('.sm-vazio').hidden = n > 0;
+    um('.sm-cta').hidden = n === 0;
+    if (n > 0) passo(2);
     um<HTMLButtonElement>('.sm-ver').disabled = n === 0;
 
     for (const li of itens) {
@@ -265,7 +279,7 @@ function iniciar(raiz: HTMLElement) {
     if (origem === dlg) return dlg.close(); // clique fora da folha
 
     const chip = origem.closest<HTMLElement>('.chip');
-    if (chip) return escolherFiltro(chip.dataset.grupo!, chip.dataset.valor!);
+    if (chip) { passo(0); return escolherFiltro(chip.dataset.grupo!, chip.dataset.valor!); }
 
     const vista = origem.closest<HTMLElement>('.demo-vista');
     if (vista) return trocarVista(vista.dataset.vista!);
@@ -275,8 +289,8 @@ function iniciar(raiz: HTMLElement) {
     const li = alvo.closest<HTMLElement>('.dq');
 
     switch (alvo.dataset.acao) {
-      case 'abrir': return alternar(li!);
-      case 'editar': return editar(li!);
+      case 'abrir': passo(1); return alternar(li!);
+      case 'editar': passo(1); return editar(li!);
       case 'adicionar': return alternarNoSimulado(li!.dataset.id!);
       case 'remover': {
         alternarNoSimulado(alvo.dataset.id!);

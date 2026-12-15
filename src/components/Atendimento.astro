@@ -7,8 +7,15 @@ import '../styles/chat.css';
 
 <button type="button" class="at-botao" data-abrir-atendimento aria-haspopup="dialog" aria-controls="atendimento">
   <Fragment set:html={icone('conversa', 20)} />
-  <span>Atendimento</span>
+  <span>Fale com a trIA</span>
+  <b class="at-aviso" aria-hidden="true" hidden>1</b>
 </button>
+
+<div class="at-teaser" role="status" hidden>
+  <button type="button" class="at-teaser-x" aria-label="Dispensar o convite"><Fragment set:html={icone('fechar', 16)} /></button>
+  <p class="at-teaser-txt"></p>
+  <div class="at-teaser-bts"></div>
+</div>
 
 <section class="at" id="atendimento" role="dialog" aria-modal="false" aria-labelledby="at-nome" hidden>
   <div class="at-cab">

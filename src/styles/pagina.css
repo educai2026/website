@@ -114,3 +114,35 @@
 .mais { margin-top: 10px; }
 .mais summary { cursor: pointer; color: var(--tria-azul); font-size: var(--tam-m, 0.875rem); }
 .mais p { margin-top: 8px; color: var(--tria-texto-2); }
+
+/* abertura: coluna do texto e folha ao lado */
+.hero > .wrap { display: grid; gap: 0 56px; }
+.hero > .wrap > .linha-azul, .hero > .wrap > h1, .hero > .wrap > .hero-base { grid-column: 1; }
+.folha-hero { margin-top: 32px; }
+@media (min-width: 960px) {
+  .hero > .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+  .hero > .wrap > .folha-hero { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; align-self: center; }
+}
+
+/* guia de passos da demonstração */
+.guia { list-style: none; margin: 0 0 clamp(16px, 2.4vw, 24px); padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--tria-claro-2); font-weight: 700; font-size: 0.9375rem; }
+.guia li { display: flex; align-items: center; gap: 10px; opacity: .75; transition: opacity .2s; }
+.guia li span { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 0.8125rem; }
+.guia li.atual, .guia li.feito { opacity: 1; color: #fff; }
+.guia li.atual span { background: #fff; color: var(--tria-marinho); border-color: #fff; }
+.guia li.feito span { background: var(--tria-azul); border-color: var(--tria-azul); color: #fff; }
+.sm-cta { margin-top: 12px; font-size: 0.9375rem; font-weight: 700; }
+
+/* chamadas de conversão */
+.cta-linha { margin-top: clamp(24px, 3vw, 36px); font-weight: 700; }
+.cta-linha a { margin-left: 6px; }
+.barra-cta { position: fixed; inset: auto 0 0 0; z-index: 30; padding: 10px var(--pad); background: var(--tria-papel); border-top: 1px solid var(--tria-linha); }
+.barra-cta[hidden] { display: none; }
+.barra-cta .btn { width: 100%; }
+@media (min-width: 960px) { .barra-cta { display: none; } }
+
+/* passo em foco e microinterações */
+.passos li { transition: border-color .25s; }
+.passos li.no-foco { border-top-color: var(--tria-azul); }
+.btn:active { transform: translateY(1px); }
+.chip:active { transform: translateY(1px); }
