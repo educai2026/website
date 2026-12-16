@@ -8,7 +8,7 @@ export function rico(texto: string): string {
     .split(/(\\\(.+?\\\))/g)
     .map((parte) => {
       if (parte.startsWith('\\(') && parte.endsWith('\\)')) {
-        const html = katex.renderToString(parte.slice(2, -2), { throwOnError: true, output: 'html' });
+        const html = katex.renderToString(parte.slice(2, -2), { throwOnError: true, trust: false, output: 'html' });
         // contenteditable=false: ao editar o enunciado, a fórmula se comporta como um bloco único.
         return `<span class="formula" contenteditable="false">${html}</span>`;
       }

@@ -8,7 +8,7 @@ import Logo from './Logo.astro';
 const lista = [questoes.find((q) => q.area === 'mat')!, questoes.find((q) => q.area === 'cn')!];
 ---
 
-<aside class="folha-hero" data-folha-hero data-etapa="0" aria-label="Exemplo ilustrativo de folha de simulado, pronta para imprimir">
+<aside class="folha-hero" data-folha-hero data-etapa="0" aria-label="Prévia de uma folha de simulado com trechos da demonstração">
   <div class="fh-papel">
     <div class="fh-cab e1">
       <Logo variante="preto" />
@@ -19,9 +19,11 @@ const lista = [questoes.find((q) => q.area === 'mat')!, questoes.find((q) => q.a
       <div class:list={['fh-q', `e${i + 2}`]}>
         <p class="fh-n">{i + 1}.</p>
         <div>
-          <div class="fh-enun" set:html={rico(q.enunciado[0])} />
+          {q.blocos.slice(0, 1).map((bloco) => bloco.tipo === 'texto' && (
+            <div class="fh-enun" set:html={rico(bloco.texto)} />
+          ))}
           <ol class="fh-alts">
-            {q.alternativas.slice(0, 3).map((a, j) => (
+            {q.alternativas.map((a, j) => (
               <li><b>{LETRAS[j]}</b> <span set:html={rico(a)} /></li>
             ))}
           </ol>
@@ -31,7 +33,7 @@ const lista = [questoes.find((q) => q.area === 'mat')!, questoes.find((q) => q.a
     <p class="fh-gab e4">Gabarito: {lista.map((q, i) => `${i + 1}-${LETRAS[q.gabarito]}`).join('  ')}</p>
   </div>
   <p class="fh-selo e5"><span>A4 · só preto · pronta para a copiadora</span></p>
-  <p class="fh-nota">Exemplo de interface: a folha e o gabarito são ilustrativos.</p>
+  <p class="fh-nota">Trechos da folha. Veja as questões completas na demonstração.</p>
 </aside>
 
 <script>

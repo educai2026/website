@@ -68,7 +68,7 @@ function iniciar(raiz: HTMLElement) {
     const editando = li.classList.toggle('editando');
     for (const el of todos('[data-editavel]', li)) {
       if (editando) {
-        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('contenteditable', 'plaintext-only');
         el.setAttribute('role', 'textbox');
         el.setAttribute('aria-multiline', 'true');
         el.setAttribute('aria-label', 'Texto da questão, editável');
@@ -183,7 +183,10 @@ function iniciar(raiz: HTMLElement) {
   function limpar<T extends Node>(no: T): T {
     if (no instanceof HTMLElement) {
       for (const el of [no, ...no.querySelectorAll<HTMLElement>('*')]) {
-        for (const attr of ['contenteditable', 'role', 'aria-multiline', 'aria-label', 'data-editavel', 'id']) el.removeAttribute(attr);
+        for (const attr of ['contenteditable', 'data-editavel', 'id']) el.removeAttribute(attr);
+        if (el.getAttribute('role') === 'textbox') {
+          for (const attr of ['role', 'aria-multiline', 'aria-label']) el.removeAttribute(attr);
+        }
       }
     }
     return no;
@@ -212,9 +215,9 @@ function iniciar(raiz: HTMLElement) {
       h.textContent = `QUESTÃO ${numero}`;
       art.append(h);
 
-      for (const no of todos('.dq-enun > p, .dq-tabela, .dq-comando', q)) {
+      for (const no of todos('.dq-bloco', q)) {
         const copia = limpar(no.cloneNode(true) as HTMLElement);
-        copia.removeAttribute('class');
+        copia.querySelector('img')?.removeAttribute('loading');
         art.append(copia);
       }
 
@@ -237,7 +240,11 @@ function iniciar(raiz: HTMLElement) {
     const rotulo = document.createElement('strong');
     rotulo.textContent = `GABARITO · ${titulo.value.trim() || 'Simulado'}`;
     gab.append(rotulo, gabaritos.join(' · '));
-    if (algumaEditada) gab.append(' (* texto editado: confira o gabarito)');
+    const aviso = document.createElement('p');
+    aviso.textContent = algumaEditada
+      ? 'Confira o gabarito antes de usar. O asterisco indica questão editada.'
+      : 'Confira o gabarito antes de usar.';
+    gab.append(aviso);
 
     um('.fl-corpo').replaceChildren(folha);
   }
@@ -310,18 +317,9 @@ function iniciar(raiz: HTMLElement) {
     if (li) marcarEditada(li);
   });
 
-  // colar sempre como texto simples, para não trazer formatação de fora
-  raiz.addEventListener('paste', (e) => {
-    const alvo = (e.target as Element).closest('[contenteditable="true"]');
-    if (!alvo) return;
-    e.preventDefault();
-    const texto = e.clipboardData?.getData('text/plain') ?? '';
-    document.execCommand('insertText', false, texto.replace(/\s*\n\s*/g, ' '));
-  });
-
   // Enter conclui a edição do trecho em vez de quebrar a linha
   raiz.addEventListener('keydown', (e) => {
-    const alvo = (e.target as Element).closest<HTMLElement>('[contenteditable="true"]');
+    const alvo = (e.target as Element).closest<HTMLElement>('[contenteditable="plaintext-only"]');
     if (alvo && e.key === 'Enter') {
       e.preventDefault();
       alvo.blur();
