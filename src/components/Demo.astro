@@ -10,6 +10,7 @@ import '../styles/katex.css';
 import '../styles/demo.css';
 
 const total = questoes.length;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <div class="demo" data-demo data-vista="lista">
@@ -45,11 +46,10 @@ const total = questoes.length;
     <div class="demo-lista">
       <p class="demo-aviso">
         <Fragment set:html={icone('pendente', 16)} />
-        <span>Exemplo de interface: os estados (verificado, pendente, fonte citada) e as taxas de similaridade desta demonstração são ilustrativos.</span>
+        <span>Questões selecionadas dos simulados da trIA. Os níveis são estimados. Confira o gabarito antes de usar a folha.</span>
       </p>
       <ul class="dq-lista">
         {questoes.map((q, i) => {
-          const ok = q.estado === 'verificado';
           const letra = LETRAS[q.gabarito];
           return (
             <li
@@ -59,32 +59,46 @@ const total = questoes.length;
               data-nivel={q.nivel}
               data-gabarito={letra}
               data-rotulo={q.assunto}
-              data-detalhe={`${q.disciplina} · ${q.hab} · ${NIVEIS[q.nivel]}`}
+              data-detalhe={`${q.disciplina} · ${NIVEIS[q.nivel]}`}
             >
               <div class="dq-topo">
                 <h3 class="dq-meta">{q.disciplina} · {q.assunto}</h3>
-                <ul class="dq-tags" aria-label="Habilidade e nível">
-                  <li title={q.habTexto}>{q.hab}</li>
+                <ul class="dq-tags" aria-label="Nível estimado">
                   <li>{NIVEIS[q.nivel]}</li>
                 </ul>
               </div>
 
               <div class="dq-texto">
                 <div class="dq-enun">
-                  {q.enunciado.map((p) => <p data-editavel set:html={rico(p)} />)}
+                  {q.blocos.slice(0, 1).map((bloco) => bloco.tipo === 'texto' && <p class="dq-bloco" data-editavel set:html={rico(bloco.texto)} />)}
                 </div>
                 <div class="dq-resto" id={`resto-${q.id}`}>
-                  {q.tabela && (
-                    <table class="dq-tabela">
-                      <thead>
-                        <tr>{q.tabela.cabecalho.map((c) => <th scope="col">{c}</th>)}</tr>
-                      </thead>
-                      <tbody>
-                        {q.tabela.linhas.map((linha) => <tr>{linha.map((c) => <td>{c}</td>)}</tr>)}
-                      </tbody>
-                    </table>
-                  )}
-                  <p class="dq-comando" data-editavel set:html={rico(q.comando)} />
+                  {q.blocos.slice(1).map((bloco) => {
+                    if (bloco.tipo === 'texto') return <p class="dq-bloco" data-editavel set:html={rico(bloco.texto)} />;
+                    if (bloco.tipo === 'tabela') return (
+                      <table class="dq-bloco dq-tabela">
+                        <thead>
+                          <tr>{bloco.cabecalho.map((c) => <th scope="col">{c}</th>)}</tr>
+                        </thead>
+                        <tbody>
+                          {bloco.linhas.map((linha) => <tr>{linha.map((c) => <td>{c}</td>)}</tr>)}
+                        </tbody>
+                      </table>
+                    );
+                    return (
+                      <figure class="dq-bloco dq-figura">
+                        <img
+                          src={`${base}/questoes-tria/${bloco.arquivo}`}
+                          width={bloco.largura}
+                          height={bloco.altura}
+                          alt={bloco.descricao}
+                          decoding="async"
+                          loading={i === 0 ? 'eager' : 'lazy'}
+                        />
+                        {bloco.legenda && <figcaption>{bloco.legenda}</figcaption>}
+                      </figure>
+                    );
+                  })}
                   <ol class="dq-alts">
                     {q.alternativas.map((a, j) => (
                       <li class:list={{ certa: j === q.gabarito }}>
@@ -109,9 +123,9 @@ const total = questoes.length;
                         <h4>Gabarito</h4>
                         <p class="dq-gab">
                           <strong>{letra}</strong>
-                          <span data-estado class:list={['selo', ok ? 'selo-ok' : 'selo-pend']}>
-                            <Fragment set:html={icone(ok ? 'verificado' : 'pendente', 16)} />
-                            <span>{ok ? 'Verificado' : 'Pendente: aguarda a sua revisão'}</span>
+                          <span data-estado class="selo selo-pend">
+                            <Fragment set:html={icone('pendente', 16)} />
+                            <span>Pendente de revisão</span>
                           </span>
                         </p>
                         <p class="dq-aviso" hidden>Você editou o texto. Confira o gabarito antes de usar.</p>
@@ -122,34 +136,14 @@ const total = questoes.length;
                           {q.resolucao.map((passo) => <li set:html={rico(passo)} />)}
                         </ol>
                       </div>
-                      <div>
+                      {Object.keys(q.distratores).length > 0 && <div>
                         <h4>Por que as outras não servem</h4>
                         <ul class="dq-porques">
                           {Object.entries(q.distratores).map(([l, texto]) => (
                             <li><strong>{l}.</strong> <span set:html={rico(texto)} /></li>
                           ))}
                         </ul>
-                      </div>
-                    </div>
-                    <div class="dq-base-col">
-                      <div>
-                        <h4>Fonte</h4>
-                        <p class="selo selo-fonte">
-                          <Fragment set:html={icone('fonte', 16)} />
-                          <span>Fonte citada</span>
-                        </p>
-                        <p class="dq-fonte">
-                          Matriz de Referência do ENEM (Inep), {AREAS[q.area]}, {q.hab}: {q.habTexto}
-                        </p>
-                      </div>
-                      <div>
-                        <h4>Similaridade com itens do ENEM</h4>
-                        <p class="sim sim-g">
-                          <strong>{q.similaridade}%</strong>
-                          <span class="sim-barra" aria-hidden="true"><i style={`width:${q.similaridade}%`}></i></span>
-                        </p>
-                        <p class="dq-nota">Compara estrutura e habilidade com itens do exame. Valor ilustrativo nesta demonstração.</p>
-                      </div>
+                      </div>}
                     </div>
                   </div>
                 </div>
@@ -157,17 +151,9 @@ const total = questoes.length;
 
               <div class="dq-pe">
                 <div class="dq-sinais">
-                  <span data-estado class:list={['selo', ok ? 'selo-ok' : 'selo-pend']}>
-                    <Fragment set:html={icone(ok ? 'verificado' : 'pendente', 16)} />
-                    <span>{ok ? 'Verificado' : 'Pendente'}</span>
-                  </span>
-                  <span class="selo selo-fonte">
-                    <Fragment set:html={icone('fonte', 16)} />
-                    <span>Fonte citada</span>
-                  </span>
-                  <span class="sim">
-                    <span class="sim-barra" aria-hidden="true"><i style={`width:${q.similaridade}%`}></i></span>
-                    <span>{q.similaridade}% de similaridade</span>
+                  <span data-estado class="selo selo-pend">
+                    <Fragment set:html={icone('pendente', 16)} />
+                    <span>Pendente</span>
                   </span>
                 </div>
                 <div class="dq-acoes">
@@ -186,7 +172,7 @@ const total = questoes.length;
         })}
       </ul>
       <div class="demo-nada" hidden>
-        <p>Nenhuma questão de exemplo com esse filtro.</p>
+        <p>Nenhuma questão com esse filtro.</p>
         <button type="button" class="bt-texto" data-acao="limpar">Limpar filtros</button>
       </div>
     </div>

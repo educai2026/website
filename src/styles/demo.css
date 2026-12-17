@@ -77,6 +77,10 @@
 .dq-comando { margin-top: 10px; }
 .formula .katex { font-size: 1.05em; }
 
+.dq-resto > p.dq-bloco { margin-block: 0.65rem; }
+.dq-figura { margin: 14px 0; }
+.dq-figura img { display: block; max-width: 100%; width: auto; height: auto; max-height: 560px; object-fit: contain; background: #fff; }
+.dq-figura figcaption { margin-top: 4px; font-size: 0.875em; }
 .dq-tabela { border-collapse: collapse; margin: 14px 0 4px; font-variant-numeric: tabular-nums; }
 .dq-tabela th, .dq-tabela td { border: 1px solid var(--tria-marinho); padding: 5px 20px; text-align: center; }
 .dq-tabela th { font-family: var(--f-texto); font-size: 0.875rem; font-weight: 700; }
@@ -205,6 +209,9 @@
 .folha-q p, .folha-q li, .folha-q table { font-family: var(--f-questao); font-size: 0.9375rem; line-height: 1.45; }
 .folha-q p + p { margin-top: 6px; }
 .folha-q ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; }
+.folha-q .dq-figura { break-inside: avoid; margin-block: 8px; }
+.folha-q .dq-figura img { max-height: 230px; }
+.folha-q .dq-figura figcaption { font-size: 0.8rem; }
 .folha-q table { border-collapse: collapse; margin: 8px 0; }
 .folha-q th, .folha-q td { border: 1px solid #000; padding: 3px 16px; text-align: center; }
 .folha-gab { margin-top: 6px; padding-top: 12px; border-top: 1px dashed #000; font-size: 0.875rem; }
@@ -222,5 +229,6 @@
   .imprimindo-folha body > .so-impressao { display: block !important; }
   .so-impressao .folha { box-shadow: none; padding: 0; max-width: none; }
   .so-impressao .folha-qs { columns: 2; }
+  .so-impressao .dq-figura img { filter: grayscale(1); }
   .so-impressao .folha-gab { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
 }
