@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { posts, stories, destaques, perfil, icone } from './pecas.mjs';
+import { posts, stories, destaques, perfil, mensagens, icone } from './pecas.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const raiz = new URL('..', import.meta.url).pathname;
@@ -105,7 +105,7 @@ for (const d of destaques) await foto(`destaques/${d.id}.png`, 'marinho', 1920, 
 await foto('03-video/moldura.png', 'marinho reel', 1920, `<div class="logo">${logo('principal-negativo')}</div><div style="position:absolute;left:88px;right:88px;top:440px;font:800 60px/1.1 Archivo">130 alunos, ônibus de 40 lugares. Quantos ônibus?</div><div style="position:absolute;left:88px;top:1310px;font-size:40px;color:#D9DCE3">Questão e fontes ilustrativas, simplificadas<br>para este vídeo.</div>`);
 await nav.close();
 if (perfil.bio.length > 150) { falhas++; console.error(`bio com ${perfil.bio.length} caracteres`); }
-writeFileSync(`${saida}/manifesto.json`, JSON.stringify({ perfil, posts: manifesto, stories: stories.map(({ html, ...s }) => s), destaques: destaques.map(({ d, ...x }) => x) }, null, 1));
+writeFileSync(`${saida}/manifesto.json`, JSON.stringify({ perfil, mensagens, posts: manifesto, stories: stories.map(({ html, ...s }) => s), destaques: destaques.map(({ d, ...x }) => x) }, null, 1));
 if (process.argv.includes('--video')) execFileSync('ffmpeg', ['-v', 'error', '-y', '-loop', '1', '-framerate', '30', '-i', `${saida}/03-video/moldura.png`, '-i', `${raiz}public/video/tria-comercial.mp4`, '-filter_complex', '[1:v]scale=1080:-2[v];[0:v][v]overlay=0:656:shortest=1,format=yuv420p[o]', '-map', '[o]', '-map', '1:a', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', `${saida}/03-video/reel.mp4`]);
 rmSync(`${saida}/03-video/moldura.png`);
 console.log(`bio: ${perfil.bio.length} caracteres · falhas: ${falhas}`);

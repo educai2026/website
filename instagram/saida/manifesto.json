@@ -3,22 +3,36 @@
   "usuario": "triaedu.tech",
   "nome": "trIA | Simulados padrão ENEM",
   "categoria": "Educação",
-  "bio": "Questões e simulados no padrão ENEM, criados com o professor.\nMatemática e Ciências da Natureza.\nEm piloto. Fale com a gente:",
+  "bio": "Questões e simulados no padrão ENEM, criados com o professor.\nMatemática e Ciências da Natureza, em piloto.\nFale com a gente:",
   "links": [
    [
     "Falar no WhatsApp",
     "https://wa.me/5582987580789?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20trIA.%20Dou%20aula%20de%20"
    ],
    [
-    "Testar a demonstração",
-    "https://triaedu.com.br/#demo"
+    "Conhecer a trIA",
+    "https://triaedu.com.br"
    ]
   ]
  },
+ "mensagens": [
+  [
+   "Para um professor que vocês conhecem",
+   "Oi, NOME! Estamos começando o Instagram da trIA, feito para quem monta a própria prova: @triaedu.tech. Este post é sobre TEMA e lembrei de você. Se puder, me diga com sinceridade: isso ajuda no seu dia a dia? O que faltou?"
+  ],
+  [
+   "Quando alguém chamar pelo Instagram",
+   "Oi! Que bom que você chamou. A trIA ajuda professores a montar questões e simulados no padrão ENEM. Você escolhe, revisa e decide o que entra.\n\nEstamos em piloto fechado, então ainda não há cadastro aberto. Para eu entender melhor:\n1. Qual matéria você ensina, e em que escola ou curso?\n2. Como você monta suas provas hoje?\n3. O que mais toma o seu tempo?"
+  ],
+  [
+   "Depois da resposta",
+   "Obrigado por contar! Posso colocar você na lista do piloto? Guardo só seu nome, matéria, escola e este número, para avisar quando houver vaga. Se quiser sair, é só me dizer.\n\nEnquanto isso, dá para testar a demonstração: https://triaedu.com.br/#demo"
+  ]
+ ],
  "posts": [
   {
    "id": "01-apresentacao",
-   "data": "2027-01-05",
+   "data": "2026-12-28",
    "tema": "A trIA",
    "titulo": "A prova é sua",
    "formato": "Carrossel",
@@ -52,12 +66,12 @@
   },
   {
    "id": "02-por-que-tria",
-   "data": "2027-01-06",
+   "data": "2026-12-29",
    "tema": "A trIA",
    "titulo": "Por que trIA",
    "formato": "Carrossel",
    "fixar": true,
-   "porque": "Ensina a ler e a falar o nome, e já apresenta a TRI, assunto do dia 19.",
+   "porque": "Ensina a ler e a falar o nome, e já apresenta a TRI, assunto do dia 19 de janeiro.",
    "tags": [
     "professores",
     "enem",
@@ -82,7 +96,7 @@
   },
   {
    "id": "03-video",
-   "data": "2027-01-07",
+   "data": "2027-01-05",
    "tema": "A trIA",
    "titulo": "3,25 ônibus",
    "formato": "Reel",
@@ -104,42 +118,8 @@
    ]
   },
   {
-   "id": "04-questao-probabilidade",
+   "id": "04-pendente",
    "data": "2027-01-12",
-   "tema": "Questão da semana",
-   "titulo": "Qual erro leva a 52/81?",
-   "formato": "Carrossel",
-   "porque": "O professor recebe algo que pode usar em aula: a questão e o raciocínio por trás de cada erro.",
-   "tags": [
-    "probabilidade",
-    "professordematematica",
-    "matematica",
-    "simuladoenem",
-    "enem"
-   ],
-   "legenda": "Quem marca 52/81 fez uma conta que daria certo em outra situação: a de devolver a primeira bola à urna.\n\nQuando cada alternativa errada nasce de um raciocínio, a correção mostra o que retomar com a turma. Arraste para ver o motivo das quatro.\n\nQuestão da trIA, de Matemática, nível médio (estimado). Confira a conta antes de usar.\n\nQual dessas a sua turma marcaria mais?\n\n#probabilidade #professordematematica #matematica #simuladoenem #enem",
-   "imagens": [
-    {
-     "arq": "04-questao-probabilidade/1.png",
-     "texto": "A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18 / Qual erro leva o aluno a marcar 52/81? / Uma questão de probabilidade e o motivo de cada alternativa errada."
-    },
-    {
-     "arq": "04-questao-probabilidade/2.png",
-     "texto": "Uma ficha da barraca de brindes de uma festa junina dá direito a duas retiradas de uma urna opaca. A tabela da figura mostra as quantidades de bolas por cor e os brindes correspondentes. Em cada retirada, todas as bolas presentes têm a mesma chance de sair. A primeira bola fica fora da urna durante a segunda retirada. A probabilidade de um visitante receber dois tipos diferentes de brinde, expressa como fração irredutível, é / Cor da bola\tQuantidade de bolas\tBrinde / Vermelha\t4\tCaneca / Azul\t3\tChaveiro / Branca\t2\tÍmã / A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18"
-    },
-    {
-     "arq": "04-questao-probabilidade/3.png",
-     "texto": "Resposta: 13/18 / Todos os pares / São 9 bolas e a primeira não volta: 9 × 8 = 72 pares ordenados. / Brindes diferentes / 2 × (4 × 3 + 4 × 2 + 3 × 2) = 52 pares. / Probabilidade / 52/72 = 13/18. / A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18"
-    },
-    {
-     "arq": "04-questao-probabilidade/4.png",
-     "texto": "De onde vem cada erro / 52/81 / Devolveu a primeira bola à urna: 1 − 29/81. / 5/18 / Calculou o contrário: brindes iguais, 20/72. / 13/36 / Contou 26 pares sem ordem e dividiu por 72, que tem ordem. / 2/3 / Tratou as três cores como igualmente prováveis."
-    }
-   ]
-  },
-  {
-   "id": "05-pendente",
-   "data": "2027-01-14",
    "tema": "Por dentro da trIA",
    "titulo": "Quando falta conferir, está escrito",
    "formato": "Carrossel",
@@ -153,26 +133,27 @@
    "legenda": "Toda ferramenta erra. O problema é errar calada.\n\nNa trIA, cada questão traz um estado: verificado, pendente ou fonte citada. Se você muda o enunciado, ela volta para pendente até o gabarito ser conferido de novo.\n\nAs conferências automáticas ainda estão em teste e não substituem a sua revisão.\n\nO que você confere primeiro quando pega uma questão pronta?\n\n#professores #inteligenciaartificial #educacao #simuladoenem",
    "imagens": [
     {
-     "arq": "05-pendente/1.png",
+     "arq": "04-pendente/1.png",
      "texto": "E se a questão estiver errada? / Pode acontecer. Por isso, o que ainda não foi verificado aparece como pendente."
     },
     {
-     "arq": "05-pendente/2.png",
+     "arq": "04-pendente/2.png",
      "texto": "Três estados, sempre à vista / Verificado / Conteúdo checado: gabarito, fonte ou cálculo. / Pendente / Precisa da sua revisão antes de ir para a prova. / Fonte citada / Você vê de onde a informação saiu."
     },
     {
-     "arq": "05-pendente/3.png",
+     "arq": "04-pendente/3.png",
      "texto": "O que é olhado antes de chegar a você / Contas e unidades / Fecham? / Alternativas / São a mesma frase com uma palavra trocada? / Enunciado / Entrega a resposta? / Afirmações / Cada uma aponta a fonte? / Essas conferências estão em teste e não substituem a sua revisão."
     },
     {
-     "arq": "05-pendente/4.png",
+     "arq": "04-pendente/4.png",
      "texto": "Mudou o texto? A questão volta para pendente. / Até você conferir o gabarito de novo. A palavra final é sua."
     }
    ]
   },
   {
-   "id": "06-tri",
+   "id": "05-tri",
    "data": "2027-01-19",
+   "revisar": true,
    "tema": "Ofício de fazer prova",
    "titulo": "Mesmos acertos, notas diferentes",
    "formato": "Carrossel",
@@ -187,26 +168,62 @@
    "legenda": "“Professor, acertei o mesmo que ele. Por que a minha nota é menor?”\n\nA TRI considera quais questões foram acertadas. Acertar as difíceis e errar as fáceis é um padrão pouco coerente, e a nota tende a ficar menor.\n\nE sendo transparentes: a trIA não calcula TRI. O nível que aparece em cada questão é uma estimativa.\n\nSalve para mostrar à turma. A trIA não é afiliada ao INEP.\n\n#tri #enem #notadoenem #professores #educacao",
    "imagens": [
     {
-     "arq": "06-tri/1.png",
+     "arq": "05-tri/1.png",
      "texto": "Mesmo número de acertos, notas diferentes. / Como explicar a TRI do ENEM para a turma."
     },
     {
-     "arq": "06-tri/2.png",
+     "arq": "05-tri/2.png",
      "texto": "A TRI olha quais questões foram acertadas, não só quantas / Cada questão tem três características: / Dificuldade / Quanto conhecimento ela exige. / Discriminação / Quanto ela separa quem domina de quem não domina. / Acerto ao acaso / A chance de acertar no chute."
     },
     {
-     "arq": "06-tri/3.png",
+     "arq": "05-tri/3.png",
      "texto": "Cinco acertos em dez, dois caminhos / Questões da mais fácil para a mais difícil. / Acertou as cinco mais fáceis / Errou fáceis e acertou difíceis / acertou / errou / O primeiro padrão é mais coerente e tende a receber nota maior. Exemplo ilustrativo."
     },
     {
-     "arq": "06-tri/4.png",
+     "arq": "05-tri/4.png",
      "texto": "E a trIA calcula a TRI? / Não. O nível de cada questão é uma estimativa. Para calibrar uma questão na TRI, é preciso aplicá-la a muitos alunos."
     }
    ]
   },
   {
-   "id": "07-alternativa-errada",
+   "id": "06-questao-probabilidade",
    "data": "2027-01-21",
+   "revisar": true,
+   "tema": "Questão da semana",
+   "titulo": "Qual erro leva a 52/81?",
+   "formato": "Carrossel",
+   "porque": "O professor recebe algo que pode usar em aula: a questão e o raciocínio por trás de cada erro.",
+   "tags": [
+    "probabilidade",
+    "professordematematica",
+    "matematica",
+    "simuladoenem",
+    "enem"
+   ],
+   "legenda": "Quem marca 52/81 fez uma conta que daria certo em outra situação: a de devolver a primeira bola à urna.\n\nQuando cada alternativa errada nasce de um raciocínio, a correção mostra o que retomar com a turma. Arraste para ver o motivo das quatro.\n\nQuestão da trIA, de Matemática, nível médio (estimado). Confira a conta antes de usar.\n\nQual dessas a sua turma marcaria mais?\n\n#probabilidade #professordematematica #matematica #simuladoenem #enem",
+   "imagens": [
+    {
+     "arq": "06-questao-probabilidade/1.png",
+     "texto": "A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18 / Qual erro leva o aluno a marcar 52/81? / Uma questão de probabilidade e o motivo de cada alternativa errada."
+    },
+    {
+     "arq": "06-questao-probabilidade/2.png",
+     "texto": "Uma ficha da barraca de brindes de uma festa junina dá direito a duas retiradas de uma urna opaca. A tabela da figura mostra as quantidades de bolas por cor e os brindes correspondentes. Em cada retirada, todas as bolas presentes têm a mesma chance de sair. A primeira bola fica fora da urna durante a segunda retirada. A probabilidade de um visitante receber dois tipos diferentes de brinde, expressa como fração irredutível, é / Cor da bola\tQuantidade de bolas\tBrinde / Vermelha\t4\tCaneca / Azul\t3\tChaveiro / Branca\t2\tÍmã / A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18"
+    },
+    {
+     "arq": "06-questao-probabilidade/3.png",
+     "texto": "Resposta: 13/18 / Todos os pares / São 9 bolas e a primeira não volta: 9 × 8 = 72 pares ordenados. / Brindes diferentes / 2 × (4 × 3 + 4 × 2 + 3 × 2) = 52 pares. / Probabilidade / 52/72 = 13/18. / A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18"
+    },
+    {
+     "arq": "06-questao-probabilidade/4.png",
+     "texto": "De onde vem cada erro / 52/81 / Devolveu a primeira bola à urna: 1 − 29/81. / 5/18 / Calculou o contrário: brindes iguais, 20/72. / 13/36 / Contou 26 pares sem ordem e dividiu por 72, que tem ordem. / 2/3 / Tratou as três cores como igualmente prováveis."
+    }
+   ]
+  },
+  {
+   "id": "07-alternativa-errada",
+   "data": "2027-01-26",
+   "revisar": true,
    "tema": "Ofício de fazer prova",
    "titulo": "Alternativa errada boa tem motivo",
    "formato": "Carrossel",
@@ -240,11 +257,12 @@
   },
   {
    "id": "08-questao-media",
-   "data": "2027-01-26",
+   "data": "2027-01-28",
+   "revisar": true,
    "tema": "Questão da semana",
    "titulo": "Por que alguém marcaria 4,9?",
    "formato": "Carrossel",
-   "porque": "Repete o formato do dia 12 para criar hábito, com um tema que toda turma vê.",
+   "porque": "Repete o formato do dia 21 para criar hábito, com um tema que toda turma vê.",
    "tags": [
     "estatistica",
     "professordematematica",
@@ -274,11 +292,11 @@
   },
   {
    "id": "09-antes-da-copiadora",
-   "data": "2027-01-28",
+   "data": "2027-02-02",
    "tema": "Ofício de fazer prova",
    "titulo": "7 conferências antes da copiadora",
    "formato": "Carrossel",
-   "porque": "Volta às aulas e planejamento: útil para o professor e para a coordenação. Fecha com o convite ao piloto.",
+   "porque": "Guardado para a volta às aulas e o planejamento: útil para o professor e para a coordenação. Fecha com o convite ao piloto.",
    "tags": [
     "professores",
     "coordenacaopedagogica",

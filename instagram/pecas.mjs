@@ -24,7 +24,7 @@ const onibus = `<svg class="arte onibus" viewBox="0 0 904 150" fill="none" strok
 // fundo: 'marinho' | 'papel'. Cada lâmina: { fundo, tipo: 'capa' | 'miolo' | 'fim', html }
 export const posts = [
   {
-    id: '01-apresentacao', data: '2027-01-05', tema: 'A trIA', titulo: 'A prova é sua', formato: 'Carrossel', fixar: true,
+    id: '01-apresentacao', data: '2026-12-28', tema: 'A trIA', titulo: 'A prova é sua', formato: 'Carrossel', fixar: true,
     porque: 'Primeira coisa que um professor lê no perfil: quem decide é ele. Fixar no topo.',
     laminas: [
       { fundo: 'marinho', tipo: 'capa', html: `${folha}<h1>A prova é ${q('sua')}.<br>A trIA ajuda você a montar.</h1><p class="sub">Questões e simulados no padrão ENEM, criados com o professor.</p>` },
@@ -40,8 +40,8 @@ Você dá aula de quê? Responda nos comentários ou chame no WhatsApp, pelo lin
     tags: ['professores', 'simuladoenem', 'enem', 'coordenacaopedagogica'],
   },
   {
-    id: '02-por-que-tria', data: '2027-01-06', tema: 'A trIA', titulo: 'Por que trIA', formato: 'Carrossel', fixar: true,
-    porque: 'Ensina a ler e a falar o nome, e já apresenta a TRI, assunto do dia 19.',
+    id: '02-por-que-tria', data: '2026-12-29', tema: 'A trIA', titulo: 'Por que trIA', formato: 'Carrossel', fixar: true,
+    porque: 'Ensina a ler e a falar o nome, e já apresenta a TRI, assunto do dia 19 de janeiro.',
     laminas: [
       { fundo: 'papel', tipo: 'capa', semTopo: true, html: `<div class="logo-g">%ROTULOS%</div><h1>Por que esse nome?</h1><p class="sub">Lê-se “TRÍ-a”.</p>` },
       { fundo: 'papel', tipo: 'miolo', html: `<h2>Duas siglas que dividem o “I”</h2>${lista([['TRI', 'Teoria de Resposta ao Item, o método de nota do ENEM.'], ['IA', 'Inteligência artificial, a serviço de quem ensina.']])}<p class="corpo">O “I” fecha uma e abre a outra.</p>` },
@@ -55,7 +55,7 @@ Marque aquele colega que passa o domingo escolhendo questão.`,
     tags: ['professores', 'enem', 'tri', 'educacao'],
   },
   {
-    id: '03-video', data: '2027-01-07', tema: 'A trIA', titulo: '3,25 ônibus', formato: 'Reel', reel: true, fixar: true,
+    id: '03-video', data: '2027-01-05', tema: 'A trIA', titulo: '3,25 ônibus', formato: 'Reel', reel: true, fixar: true,
     porque: 'Mostra o produto inteiro em 90 segundos com o vídeo que já existe. Reel costuma alcançar quem ainda não segue.',
     laminas: [
       { fundo: 'marinho', tipo: 'reel', html: `${onibus}<h1>130 alunos.<br>40 por ônibus.<br>${q('3,25')} ônibus?</h1><p class="sub">Do pedido à sua aprovação, em 90 segundos.</p>` },
@@ -70,25 +70,7 @@ Que resposta absurda você já viu num gabarito?`,
     tags: ['professores', 'matematica', 'simuladoenem', 'enem'],
   },
   {
-    id: '04-questao-probabilidade', data: '2027-01-12', tema: 'Questão da semana', titulo: 'Qual erro leva a 52/81?', formato: 'Carrossel',
-    porque: 'O professor recebe algo que pode usar em aula: a questão e o raciocínio por trás de cada erro.',
-    laminas: [
-      { fundo: 'papel', tipo: 'capa', html: `${circulos(['5/18', '13/36', '52/81', '2/3', '13/18'])}<h1>Qual erro leva o aluno a marcar <span class="junto">${q('52/81')}?</span></h1><p class="sub">Uma questão de probabilidade e o motivo de cada alternativa errada.</p>` },
-      { fundo: 'papel', tipo: 'miolo', html: `<div class="questao"><p>Uma ficha da barraca de brindes de uma festa junina dá direito a duas retiradas de uma urna opaca. A tabela da figura mostra as quantidades de bolas por cor e os brindes correspondentes. Em cada retirada, todas as bolas presentes têm a mesma chance de sair. A primeira bola fica fora da urna durante a segunda retirada. A probabilidade de um visitante receber dois tipos diferentes de brinde, expressa como fração irredutível,&nbsp;é</p><table class="tab"><tr><th>Cor da bola</th><th>Quantidade de bolas</th><th>Brinde</th></tr><tr><td>Vermelha</td><td>4</td><td>Caneca</td></tr><tr><td>Azul</td><td>3</td><td>Chaveiro</td></tr><tr><td>Branca</td><td>2</td><td>Ímã</td></tr></table>${alt(['5/18', '13/36', '52/81', '2/3', '13/18'])}</div>` },
-      { fundo: 'papel', tipo: 'miolo', html: `<h2>Resposta: 13/18</h2>${lista([['Todos os pares', 'São 9 bolas e a primeira não volta: 9 × 8 = 72 pares ordenados.'], ['Brindes diferentes', '2 × (4 × 3 + 4 × 2 + 3 × 2) = 52 pares.'], ['Probabilidade', '52/72 = 13/18.']])}${alt(['5/18', '13/36', '52/81', '2/3', '13/18'], 4)}` },
-      { fundo: 'marinho', tipo: 'miolo', html: `<h2>De onde vem cada erro</h2>${lista([['52/81', 'Devolveu a primeira bola à urna: 1 − 29/81.'], ['5/18', 'Calculou o contrário: brindes iguais, 20/72.'], ['13/36', 'Contou 26 pares sem ordem e dividiu por 72, que tem ordem.'], ['2/3', 'Tratou as três cores como igualmente prováveis.']])}` },
-    ],
-    legenda: `Quem marca 52/81 fez uma conta que daria certo em outra situação: a de devolver a primeira bola à urna.
-
-Quando cada alternativa errada nasce de um raciocínio, a correção mostra o que retomar com a turma. Arraste para ver o motivo das quatro.
-
-Questão da trIA, de Matemática, nível médio (estimado). Confira a conta antes de usar.
-
-Qual dessas a sua turma marcaria mais?`,
-    tags: ['probabilidade', 'professordematematica', 'matematica', 'simuladoenem', 'enem'],
-  },
-  {
-    id: '05-pendente', data: '2027-01-14', tema: 'Por dentro da trIA', titulo: 'Quando falta conferir, está escrito', formato: 'Carrossel',
+    id: '04-pendente', data: '2027-01-12', tema: 'Por dentro da trIA', titulo: 'Quando falta conferir, está escrito', formato: 'Carrossel',
     porque: 'É a diferença do produto: a dúvida fica à vista. Responde à objeção “e se a IA errar?”.',
     laminas: [
       { fundo: 'marinho', tipo: 'capa', html: `${grande(ic.pendente)}<h1>E se a questão estiver ${q('errada')}?</h1><p class="sub">Pode acontecer. Por isso, o que ainda não foi verificado aparece como pendente.</p>` },
@@ -106,7 +88,7 @@ O que você confere primeiro quando pega uma questão pronta?`,
     tags: ['professores', 'inteligenciaartificial', 'educacao', 'simuladoenem'],
   },
   {
-    id: '06-tri', data: '2027-01-19', tema: 'Ofício de fazer prova', titulo: 'Mesmos acertos, notas diferentes', formato: 'Carrossel',
+    id: '05-tri', data: '2027-01-19', revisar: true, tema: 'Ofício de fazer prova', titulo: 'Mesmos acertos, notas diferentes', formato: 'Carrossel',
     porque: 'O resultado do ENEM está previsto para 18/01. No dia seguinte, a pergunta chega à sala dos professores.',
     laminas: [
       { fundo: 'papel', tipo: 'capa', html: `${padrao(['1111100000', '0010100111'])}<h1>Mesmo número de acertos, notas ${q('diferentes')}.</h1><p class="sub">Como explicar a TRI do ENEM para a turma.</p>` },
@@ -124,7 +106,25 @@ Salve para mostrar à turma. A trIA não é afiliada ao INEP.`,
     tags: ['tri', 'enem', 'notadoenem', 'professores', 'educacao'],
   },
   {
-    id: '07-alternativa-errada', data: '2027-01-21', tema: 'Ofício de fazer prova', titulo: 'Alternativa errada boa tem motivo', formato: 'Carrossel',
+    id: '06-questao-probabilidade', data: '2027-01-21', revisar: true, tema: 'Questão da semana', titulo: 'Qual erro leva a 52/81?', formato: 'Carrossel',
+    porque: 'O professor recebe algo que pode usar em aula: a questão e o raciocínio por trás de cada erro.',
+    laminas: [
+      { fundo: 'papel', tipo: 'capa', html: `${circulos(['5/18', '13/36', '52/81', '2/3', '13/18'])}<h1>Qual erro leva o aluno a marcar <span class="junto">${q('52/81')}?</span></h1><p class="sub">Uma questão de probabilidade e o motivo de cada alternativa errada.</p>` },
+      { fundo: 'papel', tipo: 'miolo', html: `<div class="questao"><p>Uma ficha da barraca de brindes de uma festa junina dá direito a duas retiradas de uma urna opaca. A tabela da figura mostra as quantidades de bolas por cor e os brindes correspondentes. Em cada retirada, todas as bolas presentes têm a mesma chance de sair. A primeira bola fica fora da urna durante a segunda retirada. A probabilidade de um visitante receber dois tipos diferentes de brinde, expressa como fração irredutível,&nbsp;é</p><table class="tab"><tr><th>Cor da bola</th><th>Quantidade de bolas</th><th>Brinde</th></tr><tr><td>Vermelha</td><td>4</td><td>Caneca</td></tr><tr><td>Azul</td><td>3</td><td>Chaveiro</td></tr><tr><td>Branca</td><td>2</td><td>Ímã</td></tr></table>${alt(['5/18', '13/36', '52/81', '2/3', '13/18'])}</div>` },
+      { fundo: 'papel', tipo: 'miolo', html: `<h2>Resposta: 13/18</h2>${lista([['Todos os pares', 'São 9 bolas e a primeira não volta: 9 × 8 = 72 pares ordenados.'], ['Brindes diferentes', '2 × (4 × 3 + 4 × 2 + 3 × 2) = 52 pares.'], ['Probabilidade', '52/72 = 13/18.']])}${alt(['5/18', '13/36', '52/81', '2/3', '13/18'], 4)}` },
+      { fundo: 'marinho', tipo: 'miolo', html: `<h2>De onde vem cada erro</h2>${lista([['52/81', 'Devolveu a primeira bola à urna: 1 − 29/81.'], ['5/18', 'Calculou o contrário: brindes iguais, 20/72.'], ['13/36', 'Contou 26 pares sem ordem e dividiu por 72, que tem ordem.'], ['2/3', 'Tratou as três cores como igualmente prováveis.']])}` },
+    ],
+    legenda: `Quem marca 52/81 fez uma conta que daria certo em outra situação: a de devolver a primeira bola à urna.
+
+Quando cada alternativa errada nasce de um raciocínio, a correção mostra o que retomar com a turma. Arraste para ver o motivo das quatro.
+
+Questão da trIA, de Matemática, nível médio (estimado). Confira a conta antes de usar.
+
+Qual dessas a sua turma marcaria mais?`,
+    tags: ['probabilidade', 'professordematematica', 'matematica', 'simuladoenem', 'enem'],
+  },
+  {
+    id: '07-alternativa-errada', data: '2027-01-26', revisar: true, tema: 'Ofício de fazer prova', titulo: 'Alternativa errada boa tem motivo', formato: 'Carrossel',
     porque: 'Conteúdo para salvar e mandar a um colega. Mostra domínio do assunto sem falar do produto.',
     laminas: [
       { fundo: 'marinho', tipo: 'capa', html: `${circulos(['?', '?', '?', '?', '?'])}<h1>Alternativa errada boa tem ${q('motivo')}.</h1><p class="sub">Um teste de um minuto para a sua próxima prova.</p>` },
@@ -140,8 +140,8 @@ Salve para quando for montar a próxima prova e mande para quem divide a discipl
     tags: ['professores', 'avaliacao', 'elaboracaodequestoes', 'professordematematica', 'enem'],
   },
   {
-    id: '08-questao-media', data: '2027-01-26', tema: 'Questão da semana', titulo: 'Por que alguém marcaria 4,9?', formato: 'Carrossel',
-    porque: 'Repete o formato do dia 12 para criar hábito, com um tema que toda turma vê.',
+    id: '08-questao-media', data: '2027-01-28', revisar: true, tema: 'Questão da semana', titulo: 'Por que alguém marcaria 4,9?', formato: 'Carrossel',
+    porque: 'Repete o formato do dia 21 para criar hábito, com um tema que toda turma vê.',
     laminas: [
       { fundo: 'papel', tipo: 'capa', html: `${circulos(['4,9', '6,8', '6,9', '7,0', '8,0'])}<h1>A média era 6,9. Por que alguém marcaria <span class="junto">${q('4,9')}?</span></h1><p class="sub">Uma questão de estatística e o motivo de cada alternativa errada.</p>` },
       { fundo: 'papel', tipo: 'miolo', html: `<div class="questao"><p>Uma professora revisa as notas de uma turma em uma atividade sobre manifestações culturais. O gráfico apresenta a distribuição das notas antes da revisão: cada estudante recebeu uma única nota, e cada barra indica quantos estudantes receberam a pontuação indicada.</p><p>Ao conferir as avaliações, a professora identificou um erro de correção na única atividade que havia recebido 10 pontos. Essa nota foi reduzida em 2 pontos, e as demais permaneceram inalteradas.</p><p>Após essa revisão, a média aritmética das notas da turma, em pontos, passou a ser</p>${grafico}${alt(['4,9', '6,8', '6,9', '7,0', '8,0'])}</div>` },
@@ -158,8 +158,8 @@ Média, mediana ou moda: qual confunde mais a sua turma?`,
     tags: ['estatistica', 'professordematematica', 'matematica', 'simuladoenem', 'enem'],
   },
   {
-    id: '09-antes-da-copiadora', data: '2027-01-28', tema: 'Ofício de fazer prova', titulo: '7 conferências antes da copiadora', formato: 'Carrossel',
-    porque: 'Volta às aulas e planejamento: útil para o professor e para a coordenação. Fecha com o convite ao piloto.',
+    id: '09-antes-da-copiadora', data: '2027-02-02', tema: 'Ofício de fazer prova', titulo: '7 conferências antes da copiadora', formato: 'Carrossel',
+    porque: 'Guardado para a volta às aulas e o planejamento: útil para o professor e para a coordenação. Fecha com o convite ao piloto.',
     laminas: [
       { fundo: 'marinho', tipo: 'capa', html: `${grande('<path d="M7 8V3h10v5M7 17H4V8h16v9h-3"/><path d="M7 14h10v7H7z"/>')}<h1>${q('7')} conferências antes de mandar a prova para a copiadora.</h1><p class="sub">Para salvar e usar na próxima.</p>` },
       { fundo: 'papel', tipo: 'miolo', html: `<h2>Na questão</h2><ol class="num"><li>Refaça cada conta sem olhar o gabarito.</li><li>Só uma alternativa responde ao que foi pedido?</li><li>As unidades batem no texto, na figura e nas alternativas?</li><li>O enunciado entrega a resposta?</li></ol>` },
@@ -199,10 +199,24 @@ export const perfil = {
   nome: 'trIA | Simulados padrão ENEM',
   categoria: 'Educação',
   bio: `Questões e simulados no padrão ENEM, criados com o professor.
-Matemática e Ciências da Natureza.
-Em piloto. Fale com a gente:`,
+Matemática e Ciências da Natureza, em piloto.
+Fale com a gente:`,
   links: [
     ['Falar no WhatsApp', `https://wa.me/5582987580789?text=${encodeURIComponent('Olá! Vim pelo Instagram da trIA. Dou aula de ')}`],
-    ['Testar a demonstração', 'https://triaedu.com.br/#demo'],
+    ['Conhecer a trIA', 'https://triaedu.com.br'],
   ],
 };
+
+// Mensagens para usar no WhatsApp e no direct. Trocar o que está em MAIÚSCULAS.
+export const mensagens = [
+  ['Para um professor que vocês conhecem', `Oi, NOME! Estamos começando o Instagram da trIA, feito para quem monta a própria prova: @triaedu.tech. Este post é sobre TEMA e lembrei de você. Se puder, me diga com sinceridade: isso ajuda no seu dia a dia? O que faltou?`],
+  ['Quando alguém chamar pelo Instagram', `Oi! Que bom que você chamou. A trIA ajuda professores a montar questões e simulados no padrão ENEM. Você escolhe, revisa e decide o que entra.
+
+Estamos em piloto fechado, então ainda não há cadastro aberto. Para eu entender melhor:
+1. Qual matéria você ensina, e em que escola ou curso?
+2. Como você monta suas provas hoje?
+3. O que mais toma o seu tempo?`],
+  ['Depois da resposta', `Obrigado por contar! Posso colocar você na lista do piloto? Guardo só seu nome, matéria, escola e este número, para avisar quando houver vaga. Se quiser sair, é só me dizer.
+
+Enquanto isso, dá para testar a demonstração: https://triaedu.com.br/#demo`],
+];
