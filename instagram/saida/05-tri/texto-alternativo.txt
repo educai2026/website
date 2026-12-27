@@ -1,0 +1,7 @@
+1.png: Mesmo número de acertos, notas diferentes. / Como explicar a TRI do ENEM para a turma.
+
+2.png: A TRI olha quais questões foram acertadas, não só quantas / Cada questão tem três características: / Dificuldade / Quanto conhecimento ela exige. / Discriminação / Quanto ela separa quem domina de quem não domina. / Acerto ao acaso / A chance de acertar no chute.
+
+3.png: Cinco acertos em dez, dois caminhos / Questões da mais fácil para a mais difícil. / Acertou as cinco mais fáceis / Errou fáceis e acertou difíceis / acertou / errou / O primeiro padrão é mais coerente e tende a receber nota maior. Exemplo ilustrativo.
+
+4.png: E a trIA calcula a TRI? / Não. O nível de cada questão é uma estimativa. Para calibrar uma questão na TRI, é preciso aplicá-la a muitos alunos.

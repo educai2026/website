@@ -1,0 +1,360 @@
+{
+ "perfil": {
+  "usuario": "triaedu.tech",
+  "nome": "trIA | Simulados padrão ENEM",
+  "categoria": "Educação",
+  "bio": "Questões e simulados no padrão ENEM, criados com o professor.\nMatemática e Ciências da Natureza, em piloto.\nFale com a gente:",
+  "links": [
+   [
+    "Falar no WhatsApp",
+    "https://wa.me/5582987580789?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20trIA.%20Dou%20aula%20de%20"
+   ],
+   [
+    "Conhecer a trIA",
+    "https://triaedu.com.br"
+   ]
+  ]
+ },
+ "mensagens": [
+  [
+   "Para um professor que vocês conhecem",
+   "Oi, NOME! Estamos começando o Instagram da trIA, feito para quem monta a própria prova: @triaedu.tech. Este post é sobre TEMA e lembrei de você. Se puder, me diga com sinceridade: isso ajuda no seu dia a dia? O que faltou?"
+  ],
+  [
+   "Quando alguém chamar pelo Instagram",
+   "Oi! Que bom que você chamou. A trIA ajuda professores a montar questões e simulados no padrão ENEM. Você escolhe, revisa e decide o que entra.\n\nEstamos em piloto fechado, então ainda não há cadastro aberto. Para eu entender melhor:\n1. Qual matéria você ensina, e em que escola ou curso?\n2. Como você monta suas provas hoje?\n3. O que mais toma o seu tempo?"
+  ],
+  [
+   "Depois da resposta",
+   "Obrigado por contar! Posso colocar você na lista do piloto? Guardo só seu nome, matéria, escola e este número, para avisar quando houver vaga. Se quiser sair, é só me dizer.\n\nEnquanto isso, dá para testar a demonstração: https://triaedu.com.br/#demo"
+  ]
+ ],
+ "posts": [
+  {
+   "id": "01-apresentacao",
+   "data": "2026-12-28",
+   "tema": "A trIA",
+   "titulo": "A prova é sua",
+   "formato": "Carrossel",
+   "fixar": true,
+   "porque": "Primeira coisa que um professor lê no perfil: quem decide é ele. Fixar no topo.",
+   "tags": [
+    "professores",
+    "simuladoenem",
+    "enem",
+    "coordenacaopedagogica"
+   ],
+   "legenda": "A prova é sua. Você escolhe a habilidade, revisa cada questão e decide o que entra. A trIA sugere, mostra gabarito, resolução e fonte, e avisa o que ainda falta conferir.\n\nEstamos em piloto fechado, com professores de uma instituição de ensino. O cadastro aberto ainda não existe, e vamos contar cada passo por aqui.\n\nVocê dá aula de quê? Responda nos comentários ou chame no WhatsApp, pelo link da bio.\n\n#professores #simuladoenem #enem #coordenacaopedagogica",
+   "imagens": [
+    {
+     "arq": "01-apresentacao/1.png",
+     "texto": "A / B / C / D / E / Assinatura do professor / A prova é sua. / A trIA ajuda você a montar. / Questões e simulados no padrão ENEM, criados com o professor."
+    },
+    {
+     "arq": "01-apresentacao/2.png",
+     "texto": "Quem faz o quê / Você\tA trIA / Escolhe o que entra na prova\tSugere questões do que você pediu / Confere o gabarito antes de usar\tMostra gabarito, resolução e fonte / Decide quando está pronta\tMarca como pendente o que falta verificar / Ajusta o texto, assina e imprime\tMonta a folha A4 em preto"
+    },
+    {
+     "arq": "01-apresentacao/3.png",
+     "texto": "Em que ponto estamos / Plataforma / Em piloto fechado, com professores de uma instituição de ensino. / Química e Física / As sugestões já funcionam. / Conferências automáticas / Em teste. Não substituem a sua revisão. / Cadastro aberto / Ainda não existe. Avisamos quando abrir."
+    },
+    {
+     "arq": "01-apresentacao/4.png",
+     "texto": "Você ensina Matemática ou Ciências da Natureza? / Conte para a gente onde você dá aula. O WhatsApp está no link da bio."
+    }
+   ]
+  },
+  {
+   "id": "02-por-que-tria",
+   "data": "2026-12-29",
+   "tema": "A trIA",
+   "titulo": "Por que trIA",
+   "formato": "Carrossel",
+   "fixar": true,
+   "porque": "Ensina a ler e a falar o nome, e já apresenta a TRI, assunto do dia 19 de janeiro.",
+   "tags": [
+    "professores",
+    "enem",
+    "tri",
+    "educacao"
+   ],
+   "legenda": "trIA se lê “TRÍ-a”. O nome junta TRI, a Teoria de Resposta ao Item, método de nota do ENEM, e IA, a inteligência artificial.\n\nE lembra triar: selecionar o que entra na prova. É o que você já faz toda vez que monta um simulado.\n\nMarque aquele colega que passa o domingo escolhendo questão.\n\n#professores #enem #tri #educacao",
+   "imagens": [
+    {
+     "arq": "02-por-que-tria/1.png",
+     "texto": "Por que esse nome? / Lê-se “TRÍ-a”."
+    },
+    {
+     "arq": "02-por-que-tria/2.png",
+     "texto": "Duas siglas que dividem o “I” / TRI / Teoria de Resposta ao Item, o método de nota do ENEM. / IA / Inteligência artificial, a serviço de quem ensina. / O “I” fecha uma e abre a outra."
+    },
+    {
+     "arq": "02-por-que-tria/3.png",
+     "texto": "Também lembra triar: escolher o que entra na prova. / E quem escolhe é você."
+    }
+   ]
+  },
+  {
+   "id": "03-video",
+   "data": "2027-01-05",
+   "tema": "A trIA",
+   "titulo": "3,25 ônibus",
+   "formato": "Reel",
+   "reel": true,
+   "fixar": true,
+   "porque": "Mostra o produto inteiro em 90 segundos com o vídeo que já existe. Reel costuma alcançar quem ainda não segue.",
+   "tags": [
+    "professores",
+    "matematica",
+    "simuladoenem",
+    "enem"
+   ],
+   "legenda": "130 alunos, ônibus de 40 lugares. A conta dá 3,25, mas não existe 0,25 ônibus.\n\nÉ esse tipo de erro que precisa aparecer antes de a questão chegar à turma. No vídeo, você informa o que quer avaliar, a conta é refeita por código quando dá para conferir, o que não deu para conferir fica avisado, e a aprovação é sua.\n\nA questão foi simplificada para o vídeo e as fontes mostradas são ilustrativas.\n\nQue resposta absurda você já viu num gabarito?\n\n#professores #matematica #simuladoenem #enem",
+   "imagens": [
+    {
+     "arq": "03-video/capa.png",
+     "texto": "130 alunos. / 40 por ônibus. / 3,25 ônibus? / Do pedido à sua aprovação, em 90 segundos."
+    }
+   ]
+  },
+  {
+   "id": "04-pendente",
+   "data": "2027-01-12",
+   "tema": "Por dentro da trIA",
+   "titulo": "Quando falta conferir, está escrito",
+   "formato": "Carrossel",
+   "porque": "É a diferença do produto: a dúvida fica à vista. Responde à objeção “e se a IA errar?”.",
+   "tags": [
+    "professores",
+    "inteligenciaartificial",
+    "educacao",
+    "simuladoenem"
+   ],
+   "legenda": "Toda ferramenta erra. O problema é errar calada.\n\nNa trIA, cada questão traz um estado: verificado, pendente ou fonte citada. Se você muda o enunciado, ela volta para pendente até o gabarito ser conferido de novo.\n\nAs conferências automáticas ainda estão em teste e não substituem a sua revisão.\n\nO que você confere primeiro quando pega uma questão pronta?\n\n#professores #inteligenciaartificial #educacao #simuladoenem",
+   "imagens": [
+    {
+     "arq": "04-pendente/1.png",
+     "texto": "E se a questão estiver errada? / Pode acontecer. Por isso, o que ainda não foi verificado aparece como pendente."
+    },
+    {
+     "arq": "04-pendente/2.png",
+     "texto": "Três estados, sempre à vista / Verificado / Conteúdo checado: gabarito, fonte ou cálculo. / Pendente / Precisa da sua revisão antes de ir para a prova. / Fonte citada / Você vê de onde a informação saiu."
+    },
+    {
+     "arq": "04-pendente/3.png",
+     "texto": "O que é olhado antes de chegar a você / Contas e unidades / Fecham? / Alternativas / São a mesma frase com uma palavra trocada? / Enunciado / Entrega a resposta? / Afirmações / Cada uma aponta a fonte? / Essas conferências estão em teste e não substituem a sua revisão."
+    },
+    {
+     "arq": "04-pendente/4.png",
+     "texto": "Mudou o texto? A questão volta para pendente. / Até você conferir o gabarito de novo. A palavra final é sua."
+    }
+   ]
+  },
+  {
+   "id": "05-tri",
+   "data": "2027-01-19",
+   "revisar": true,
+   "tema": "Ofício de fazer prova",
+   "titulo": "Mesmos acertos, notas diferentes",
+   "formato": "Carrossel",
+   "porque": "O resultado do ENEM está previsto para 18/01. No dia seguinte, a pergunta chega à sala dos professores.",
+   "tags": [
+    "tri",
+    "enem",
+    "notadoenem",
+    "professores",
+    "educacao"
+   ],
+   "legenda": "“Professor, acertei o mesmo que ele. Por que a minha nota é menor?”\n\nA TRI considera quais questões foram acertadas. Acertar as difíceis e errar as fáceis é um padrão pouco coerente, e a nota tende a ficar menor.\n\nE sendo transparentes: a trIA não calcula TRI. O nível que aparece em cada questão é uma estimativa.\n\nSalve para mostrar à turma. A trIA não é afiliada ao INEP.\n\n#tri #enem #notadoenem #professores #educacao",
+   "imagens": [
+    {
+     "arq": "05-tri/1.png",
+     "texto": "Mesmo número de acertos, notas diferentes. / Como explicar a TRI do ENEM para a turma."
+    },
+    {
+     "arq": "05-tri/2.png",
+     "texto": "A TRI olha quais questões foram acertadas, não só quantas / Cada questão tem três características: / Dificuldade / Quanto conhecimento ela exige. / Discriminação / Quanto ela separa quem domina de quem não domina. / Acerto ao acaso / A chance de acertar no chute."
+    },
+    {
+     "arq": "05-tri/3.png",
+     "texto": "Cinco acertos em dez, dois caminhos / Questões da mais fácil para a mais difícil. / Acertou as cinco mais fáceis / Errou fáceis e acertou difíceis / acertou / errou / O primeiro padrão é mais coerente e tende a receber nota maior. Exemplo ilustrativo."
+    },
+    {
+     "arq": "05-tri/4.png",
+     "texto": "E a trIA calcula a TRI? / Não. O nível de cada questão é uma estimativa. Para calibrar uma questão na TRI, é preciso aplicá-la a muitos alunos."
+    }
+   ]
+  },
+  {
+   "id": "06-questao-probabilidade",
+   "data": "2027-01-21",
+   "revisar": true,
+   "tema": "Questão da semana",
+   "titulo": "Qual erro leva a 52/81?",
+   "formato": "Carrossel",
+   "porque": "O professor recebe algo que pode usar em aula: a questão e o raciocínio por trás de cada erro.",
+   "tags": [
+    "probabilidade",
+    "professordematematica",
+    "matematica",
+    "simuladoenem",
+    "enem"
+   ],
+   "legenda": "Quem marca 52/81 fez uma conta que daria certo em outra situação: a de devolver a primeira bola à urna.\n\nQuando cada alternativa errada nasce de um raciocínio, a correção mostra o que retomar com a turma. Arraste para ver o motivo das quatro.\n\nQuestão da trIA, de Matemática, nível médio (estimado). Confira a conta antes de usar.\n\nQual dessas a sua turma marcaria mais?\n\n#probabilidade #professordematematica #matematica #simuladoenem #enem",
+   "imagens": [
+    {
+     "arq": "06-questao-probabilidade/1.png",
+     "texto": "A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18 / Qual erro leva o aluno a marcar 52/81? / Uma questão de probabilidade e o motivo de cada alternativa errada."
+    },
+    {
+     "arq": "06-questao-probabilidade/2.png",
+     "texto": "Uma ficha da barraca de brindes de uma festa junina dá direito a duas retiradas de uma urna opaca. A tabela da figura mostra as quantidades de bolas por cor e os brindes correspondentes. Em cada retirada, todas as bolas presentes têm a mesma chance de sair. A primeira bola fica fora da urna durante a segunda retirada. A probabilidade de um visitante receber dois tipos diferentes de brinde, expressa como fração irredutível, é / Cor da bola\tQuantidade de bolas\tBrinde / Vermelha\t4\tCaneca / Azul\t3\tChaveiro / Branca\t2\tÍmã / A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18"
+    },
+    {
+     "arq": "06-questao-probabilidade/3.png",
+     "texto": "Resposta: 13/18 / Todos os pares / São 9 bolas e a primeira não volta: 9 × 8 = 72 pares ordenados. / Brindes diferentes / 2 × (4 × 3 + 4 × 2 + 3 × 2) = 52 pares. / Probabilidade / 52/72 = 13/18. / A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18"
+    },
+    {
+     "arq": "06-questao-probabilidade/4.png",
+     "texto": "De onde vem cada erro / 52/81 / Devolveu a primeira bola à urna: 1 − 29/81. / 5/18 / Calculou o contrário: brindes iguais, 20/72. / 13/36 / Contou 26 pares sem ordem e dividiu por 72, que tem ordem. / 2/3 / Tratou as três cores como igualmente prováveis."
+    }
+   ]
+  },
+  {
+   "id": "07-alternativa-errada",
+   "data": "2027-01-26",
+   "revisar": true,
+   "tema": "Ofício de fazer prova",
+   "titulo": "Alternativa errada boa tem motivo",
+   "formato": "Carrossel",
+   "porque": "Conteúdo para salvar e mandar a um colega. Mostra domínio do assunto sem falar do produto.",
+   "tags": [
+    "professores",
+    "avaliacao",
+    "elaboracaodequestoes",
+    "professordematematica",
+    "enem"
+   ],
+   "legenda": "Se ninguém marcaria, a alternativa não ajuda você a descobrir nada sobre a turma.\n\nO teste é simples: ao lado de cada alternativa errada, escreva o raciocínio que leva até ela. Se ficou em branco, vale trocar.\n\nSalve para quando for montar a próxima prova e mande para quem divide a disciplina com você.\n\n#professores #avaliacao #elaboracaodequestoes #professordematematica #enem",
+   "imagens": [
+    {
+     "arq": "07-alternativa-errada/1.png",
+     "texto": "A / ? / B / ? / C / ? / D / ? / E / ? / Alternativa errada boa tem motivo. / Um teste de um minuto para a sua próxima prova."
+    },
+    {
+     "arq": "07-alternativa-errada/2.png",
+     "texto": "Ela nasce de um erro que o aluno cometeria / Uma piscina cilíndrica tem raio de 5 m e 1 m de profundidade. Qual é o volume, com π = 3? / 75 m³ / É a resposta: 3 × 5² × 1. / 30 m³ / Usou 2 × π × r no lugar de π × r². / 300 m³ / Usou o diâmetro no lugar do raio. / 25 m³ / Esqueceu de multiplicar por π."
+    },
+    {
+     "arq": "07-alternativa-errada/3.png",
+     "texto": "Sinais de alternativa fraca / Ninguém marcaria / O valor é absurdo e sai de cara. / Só muda uma palavra / Vira caça ao detalhe, não ao conceito. / A certa é a mais longa / O tamanho entrega a resposta."
+    },
+    {
+     "arq": "07-alternativa-errada/4.png",
+     "texto": "Escreva ao lado de cada errada o raciocínio que leva até ela. / Ficou em branco? Troque a alternativa. Salve para a próxima prova."
+    }
+   ]
+  },
+  {
+   "id": "08-questao-media",
+   "data": "2027-01-28",
+   "revisar": true,
+   "tema": "Questão da semana",
+   "titulo": "Por que alguém marcaria 4,9?",
+   "formato": "Carrossel",
+   "porque": "Repete o formato do dia 21 para criar hábito, com um tema que toda turma vê.",
+   "tags": [
+    "estatistica",
+    "professordematematica",
+    "matematica",
+    "simuladoenem",
+    "enem"
+   ],
+   "legenda": "Um único aluno perdeu 2 pontos. Quanto cai a média da turma?\n\nQuem marca 4,9 tira os 2 pontos da média, e não da soma. As outras três erradas também dizem algo: parou no meio, trocou por mediana, trocou por moda.\n\nQuestão da trIA, de Matemática, nível médio (estimado). Confira a conta antes de usar.\n\nMédia, mediana ou moda: qual confunde mais a sua turma?\n\n#estatistica #professordematematica #matematica #simuladoenem #enem",
+   "imagens": [
+    {
+     "arq": "08-questao-media/1.png",
+     "texto": "A / 4,9 / B / 6,8 / C / 6,9 / D / 7,0 / E / 8,0 / A média era 6,9. Por que alguém marcaria 4,9? / Uma questão de estatística e o motivo de cada alternativa errada."
+    },
+    {
+     "arq": "08-questao-media/2.png",
+     "texto": "Uma professora revisa as notas de uma turma em uma atividade sobre manifestações culturais. O gráfico apresenta a distribuição das notas antes da revisão: cada estudante recebeu uma única nota, e cada barra indica quantos estudantes receberam a pontuação indicada. / Ao conferir as avaliações, a professora identificou um erro de correção na única atividade que havia recebido 10 pontos. Essa nota foi reduzida em 2 pontos, e as demais permaneceram inalteradas. / Após essa revisão, a média aritmética das notas da turma, em pontos, passou a ser / Notas antes da revisão (número de estudantes) / 2 / 4 pontos / 8 / 6 pontos / 9 / 8 pontos / 1 / 10 pontos / A / 4,9 / B / 6,8 / C / 6,9 / D / 7,0 / E / 8,0"
+    },
+    {
+     "arq": "08-questao-media/3.png",
+     "texto": "Resposta: 6,8 / Antes / 20 estudantes somam 138 pontos: 138/20 = 6,9. / A correção / Tira 2 pontos da soma. Na média, 2/20 = 0,1. / Depois / 6,9 − 0,1 = 6,8. / A / 4,9 / B / 6,8 / C / 6,9 / D / 7,0 / E / 8,0"
+    },
+    {
+     "arq": "08-questao-media/4.png",
+     "texto": "De onde vem cada erro / 4,9 / Tirou os 2 pontos direto da média. / 6,9 / Parou na média de antes da revisão. / 7,0 / Respondeu com a mediana. / 8,0 / Respondeu com a moda."
+    }
+   ]
+  },
+  {
+   "id": "09-antes-da-copiadora",
+   "data": "2027-02-02",
+   "tema": "Ofício de fazer prova",
+   "titulo": "7 conferências antes da copiadora",
+   "formato": "Carrossel",
+   "porque": "Guardado para a volta às aulas e o planejamento: útil para o professor e para a coordenação. Fecha com o convite ao piloto.",
+   "tags": [
+    "professores",
+    "coordenacaopedagogica",
+    "jornadapedagogica",
+    "avaliacao",
+    "simuladoenem"
+   ],
+   "legenda": "Ninguém quer achar o erro depois de 40 cópias prontas. Sete conferências para fazer antes:\n\n1. Refaça cada conta sem olhar o gabarito.\n2. Só uma alternativa responde ao que foi pedido?\n3. As unidades batem?\n4. O enunciado entrega a resposta?\n5. Cada alternativa errada vem de um erro possível?\n6. Dados e figuras têm fonte?\n7. Dá para ler em preto e branco?\n\nO que você acrescentaria? Coordenação: mande para a equipe antes da primeira prova do ano.\n\n#professores #coordenacaopedagogica #jornadapedagogica #avaliacao #simuladoenem",
+   "imagens": [
+    {
+     "arq": "09-antes-da-copiadora/1.png",
+     "texto": "7 conferências antes de mandar a prova para a copiadora. / Para salvar e usar na próxima."
+    },
+    {
+     "arq": "09-antes-da-copiadora/2.png",
+     "texto": "Na questão / Refaça cada conta sem olhar o gabarito. / Só uma alternativa responde ao que foi pedido? / As unidades batem no texto, na figura e nas alternativas? / O enunciado entrega a resposta?"
+    },
+    {
+     "arq": "09-antes-da-copiadora/3.png",
+     "texto": "Na prova / Cada alternativa errada vem de um erro possível? / Dados e figuras têm fonte? / Dá para ler tudo em preto e branco? Imprima uma folha de teste."
+    },
+    {
+     "arq": "09-antes-da-copiadora/4.png",
+     "texto": "Quer conhecer a trIA na sua escola ou curso? / Estamos em piloto fechado. Conte onde você ensina pelo WhatsApp, no link da bio."
+    }
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "id": "caixinha-tempo",
+   "uso": "Colar a figurinha “Perguntas” no espaço vazio. As respostas viram pauta e ajudam o produto."
+  },
+  {
+   "id": "enquete-alternativas",
+   "uso": "Colar a figurinha “Enquete”: Enunciado / Alternativas."
+  },
+  {
+   "id": "convite-piloto",
+   "uso": "Colar a figurinha “Link” com o endereço do WhatsApp."
+  }
+ ],
+ "destaques": [
+  {
+   "id": "como-funciona",
+   "nome": "Como funciona"
+  },
+  {
+   "id": "questoes",
+   "nome": "Questões"
+  },
+  {
+   "id": "duvidas",
+   "nome": "Dúvidas"
+  },
+  {
+   "id": "piloto",
+   "nome": "Piloto"
+  }
+ ]
+}

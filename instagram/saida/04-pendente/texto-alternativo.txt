@@ -1,0 +1,7 @@
+1.png: E se a questão estiver errada? / Pode acontecer. Por isso, o que ainda não foi verificado aparece como pendente.
+
+2.png: Três estados, sempre à vista / Verificado / Conteúdo checado: gabarito, fonte ou cálculo. / Pendente / Precisa da sua revisão antes de ir para a prova. / Fonte citada / Você vê de onde a informação saiu.
+
+3.png: O que é olhado antes de chegar a você / Contas e unidades / Fecham? / Alternativas / São a mesma frase com uma palavra trocada? / Enunciado / Entrega a resposta? / Afirmações / Cada uma aponta a fonte? / Essas conferências estão em teste e não substituem a sua revisão.
+
+4.png: Mudou o texto? A questão volta para pendente. / Até você conferir o gabarito de novo. A palavra final é sua.

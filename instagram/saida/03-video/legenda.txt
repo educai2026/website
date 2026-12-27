@@ -1,0 +1,9 @@
+130 alunos, ônibus de 40 lugares. A conta dá 3,25, mas não existe 0,25 ônibus.
+
+É esse tipo de erro que precisa aparecer antes de a questão chegar à turma. No vídeo, você informa o que quer avaliar, a conta é refeita por código quando dá para conferir, o que não deu para conferir fica avisado, e a aprovação é sua.
+
+A questão foi simplificada para o vídeo e as fontes mostradas são ilustrativas.
+
+Que resposta absurda você já viu num gabarito?
+
+#professores #matematica #simuladoenem #enem
