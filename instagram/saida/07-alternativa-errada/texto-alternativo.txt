@@ -1,0 +1,7 @@
+1.png: A / ? / B / ? / C / ? / D / ? / E / ? / Alternativa errada boa tem motivo. / Um teste de um minuto para a sua próxima prova.
+
+2.png: Ela nasce de um erro que o aluno cometeria / Uma piscina cilíndrica tem raio de 5 m e 1 m de profundidade. Qual é o volume, com π = 3? / 75 m³ / É a resposta: 3 × 5² × 1. / 30 m³ / Usou 2 × π × r no lugar de π × r². / 300 m³ / Usou o diâmetro no lugar do raio. / 25 m³ / Esqueceu de multiplicar por π.
+
+3.png: Sinais de alternativa fraca / Ninguém marcaria / O valor é absurdo e sai de cara. / Só muda uma palavra / Vira caça ao detalhe, não ao conceito. / A certa é a mais longa / O tamanho entrega a resposta.
+
+4.png: Escreva ao lado de cada errada o raciocínio que leva até ela. / Ficou em branco? Troque a alternativa. Salve para a próxima prova.

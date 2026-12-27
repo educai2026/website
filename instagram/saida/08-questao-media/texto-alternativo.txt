@@ -1,0 +1,7 @@
+1.png: A / 4,9 / B / 6,8 / C / 6,9 / D / 7,0 / E / 8,0 / A média era 6,9. Por que alguém marcaria 4,9? / Uma questão de estatística e o motivo de cada alternativa errada.
+
+2.png: Uma professora revisa as notas de uma turma em uma atividade sobre manifestações culturais. O gráfico apresenta a distribuição das notas antes da revisão: cada estudante recebeu uma única nota, e cada barra indica quantos estudantes receberam a pontuação indicada. / Ao conferir as avaliações, a professora identificou um erro de correção na única atividade que havia recebido 10 pontos. Essa nota foi reduzida em 2 pontos, e as demais permaneceram inalteradas. / Após essa revisão, a média aritmética das notas da turma, em pontos, passou a ser / Notas antes da revisão (número de estudantes) / 2 / 4 pontos / 8 / 6 pontos / 9 / 8 pontos / 1 / 10 pontos / A / 4,9 / B / 6,8 / C / 6,9 / D / 7,0 / E / 8,0
+
+3.png: Resposta: 6,8 / Antes / 20 estudantes somam 138 pontos: 138/20 = 6,9. / A correção / Tira 2 pontos da soma. Na média, 2/20 = 0,1. / Depois / 6,9 − 0,1 = 6,8. / A / 4,9 / B / 6,8 / C / 6,9 / D / 7,0 / E / 8,0
+
+4.png: De onde vem cada erro / 4,9 / Tirou os 2 pontos direto da média. / 6,9 / Parou na média de antes da revisão. / 7,0 / Respondeu com a mediana. / 8,0 / Respondeu com a moda.

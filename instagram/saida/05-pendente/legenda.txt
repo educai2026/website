@@ -1,0 +1,9 @@
+Toda ferramenta erra. O problema é errar calada.
+
+Na trIA, cada questão traz um estado: verificado, pendente ou fonte citada. Se você muda o enunciado, ela volta para pendente até o gabarito ser conferido de novo.
+
+As conferências automáticas ainda estão em teste e não substituem a sua revisão.
+
+O que você confere primeiro quando pega uma questão pronta?
+
+#professores #inteligenciaartificial #educacao #simuladoenem

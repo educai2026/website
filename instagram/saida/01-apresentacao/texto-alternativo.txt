@@ -1,0 +1,7 @@
+1.png: A / B / C / D / E / Assinatura do professor / A prova é sua. / A trIA ajuda você a montar. / Questões e simulados no padrão ENEM, criados com o professor.
+
+2.png: Quem faz o quê / Você	A trIA / Escolhe o que entra na prova	Sugere questões do que você pediu / Confere o gabarito antes de usar	Mostra gabarito, resolução e fonte / Decide quando está pronta	Marca como pendente o que falta verificar / Ajusta o texto, assina e imprime	Monta a folha A4 em preto
+
+3.png: Em que ponto estamos / Plataforma / Em piloto fechado, com professores de uma instituição de ensino. / Química e Física / As sugestões já funcionam. / Conferências automáticas / Em teste. Não substituem a sua revisão. / Cadastro aberto / Ainda não existe. Avisamos quando abrir.
+
+4.png: Você ensina Matemática ou Ciências da Natureza? / Conte para a gente onde você dá aula. O WhatsApp está no link da bio.

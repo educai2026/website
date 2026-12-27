@@ -1,0 +1,9 @@
+“Professor, acertei o mesmo que ele. Por que a minha nota é menor?”
+
+A TRI considera quais questões foram acertadas. Acertar as difíceis e errar as fáceis é um padrão pouco coerente, e a nota tende a ficar menor.
+
+E sendo transparentes: a trIA não calcula TRI. O nível que aparece em cada questão é uma estimativa.
+
+Salve para mostrar à turma. A trIA não é afiliada ao INEP.
+
+#tri #enem #notadoenem #professores #educacao

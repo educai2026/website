@@ -1,0 +1,7 @@
+1.png: A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18 / Qual erro leva o aluno a marcar 52/81? / Uma questão de probabilidade e o motivo de cada alternativa errada.
+
+2.png: Uma ficha da barraca de brindes de uma festa junina dá direito a duas retiradas de uma urna opaca. A tabela da figura mostra as quantidades de bolas por cor e os brindes correspondentes. Em cada retirada, todas as bolas presentes têm a mesma chance de sair. A primeira bola fica fora da urna durante a segunda retirada. A probabilidade de um visitante receber dois tipos diferentes de brinde, expressa como fração irredutível, é / Cor da bola	Quantidade de bolas	Brinde / Vermelha	4	Caneca / Azul	3	Chaveiro / Branca	2	Ímã / A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18
+
+3.png: Resposta: 13/18 / Todos os pares / São 9 bolas e a primeira não volta: 9 × 8 = 72 pares ordenados. / Brindes diferentes / 2 × (4 × 3 + 4 × 2 + 3 × 2) = 52 pares. / Probabilidade / 52/72 = 13/18. / A / 5/18 / B / 13/36 / C / 52/81 / D / 2/3 / E / 13/18
+
+4.png: De onde vem cada erro / 52/81 / Devolveu a primeira bola à urna: 1 − 29/81. / 5/18 / Calculou o contrário: brindes iguais, 20/72. / 13/36 / Contou 26 pares sem ordem e dividiu por 72, que tem ordem. / 2/3 / Tratou as três cores como igualmente prováveis.
