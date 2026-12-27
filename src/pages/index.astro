@@ -63,6 +63,38 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
       </div>
     </section>
 
+    {!MOCKUP && (
+      <section class="video" id="video" aria-labelledby="video-t">
+        <div class="wrap">
+          <div class="video-cab">
+            <h2 id="video-t">Veja a trIA em 90 segundos</h2>
+            <p>Do pedido à sua aprovação, com uma questão simplificada para o vídeo. As fontes mostradas são ilustrativas.</p>
+          </div>
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1920"
+            height="1080"
+            poster={`${base}/video/tria-comercial-capa.webp`}
+            aria-labelledby="video-t"
+          >
+            <source src={`${base}/video/tria-comercial.mp4`} type="video/mp4" />
+            <a href={`${base}/video/tria-comercial.mp4`}>Baixar o vídeo (17 MB)</a>
+          </video>
+          <details class="mais">
+            <summary>O que aparece no vídeo</summary>
+            <p>
+              Uma escola tem 130 alunos e ônibus de 40 lugares. A conta dá 3,25, mas não existe 0,25 ônibus: a
+              resposta é 4. O professor informa assunto, nível e situação; a questão aparece com as fontes ligadas ao
+              texto; as contas são refeitas por código e a alternativa 3,25 é descartada. No fim, o professor troca o
+              nível, revisa e aprova. Fecha com a frase “Questões que você assina embaixo”.
+            </p>
+          </details>
+        </div>
+      </section>
+    )}
+
     <section class="caminhos" aria-labelledby="cam-t">
       <div class="wrap">
         <h2 id="cam-t">Por onde você quer começar?</h2>
@@ -102,7 +134,7 @@ const atualizadoEm = 'dezembro de 2026'; // revisar a cada mudança no andamento
         <div class="palco-cab">
           <h2 id="demo-t" tabindex="-1">Monte um simulado com questões da trIA</h2>
           <p>
-            São {questoes.length} questões dos simulados da trIA para você escolher, revisar, ajustar e
+            São {questoes.length} questões da trIA para você escolher, revisar, ajustar e
             ver a folha. Nada do que você fizer aqui é salvo ou enviado.
           </p>
         </div>

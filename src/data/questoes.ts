@@ -1,4 +1,4 @@
-// Questões da trIA selecionadas dos simulados Curado e Phil, na ordem da curadoria.
+// Questões da trIA: as dos simulados Curado e Phil, na ordem da curadoria, e a de Biologia, elaborada pela equipe.
 export type Nivel = 'facil' | 'medio' | 'dificil';
 export type Area = 'mat' | 'cn';
 
@@ -19,6 +19,7 @@ export interface Questao {
   gabarito: number;
   resolucao: string[];
   distratores: Record<string, string>;
+  nota?: string; // procedência mostrada ao professor, abaixo da resolução
 }
 
 export const AREAS: Record<Area, string> = {
@@ -73,6 +74,56 @@ export const questoes: Questao[] = [
       "D": "Arredondar uma medida antes de calcular: Arredonda indevidamente o raio de 3,5 m do modelo 5 para 4 m, obtendo 3 x 4² x 1,6 = 76,8 m³ e excluindo esse modelo. Entre os restantes que respeitam o limite, escolhe o modelo 4, com 57,6 m³."
     },
     "gabarito": 4
+  },
+  {
+    "id": "biologia-01",
+    "area": "cn",
+    "disciplina": "Biologia",
+    "assunto": "Evolução e resistência a antibióticos",
+    "nivel": "medio",
+    "origem": "Elaborada pela equipe da trIA a partir de Baym et al., Science, 2016",
+    "blocos": [
+      {
+        "tipo": "texto",
+        "texto": "Para observar a evolução acontecendo, cientistas construíram uma placa de cultivo com 1,2 metro de comprimento, dividida em faixas com concentrações crescentes de um antibiótico, das bordas para o centro. Bactérias Escherichia coli, capazes de se locomover, foram colocadas nas faixas sem antibiótico, nas duas extremidades. A figura representa a placa em dois momentos; as regiões claras são as ocupadas por bactérias."
+      },
+      {
+        "tipo": "figura",
+        "arquivo": "biologia-01.webp",
+        "descricao": "Placa retangular com nove faixas. Concentrações da esquerda para a direita, em múltiplos da dose que impede o crescimento da linhagem original: 0, 3, 30, 300, 3000, 300, 30, 3 e 0. No dia 4, as bactérias ocupam as faixas 0 e avançam em leques, a partir de poucos pontos, sobre as faixas 3. No dia 12, novos leques nascem em cada fronteira e as bactérias chegam à faixa central, de 3000.",
+        "largura": 1300,
+        "altura": 1039,
+        "legenda": "Representação esquemática da placa em dois momentos."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Em outra montagem, na qual as bactérias passavam diretamente da faixa sem antibiótico para uma faixa com a concentração 3 000, nenhuma linhagem conseguiu avançar."
+      },
+      {
+        "tipo": "texto",
+        "texto": "A diferença entre os resultados das duas montagens ocorre porque, na placa representada, as faixas intermediárias"
+      }
+    ],
+    "alternativas": [
+      "induziram, com pequenas doses, exatamente as mutações necessárias para resistir às doses maiores.",
+      "permitiram que cada bactéria se habituasse ao antibiótico e transmitisse essa tolerância às descendentes.",
+      "possibilitaram que mutantes pouco resistentes se multiplicassem e acumulassem novas mutações.",
+      "reduziram a ação do antibiótico, o que permitiu às bactérias originais alcançar o centro da placa.",
+      "deram às raras bactérias já resistentes à dose máxima o tempo necessário para chegar ao centro."
+    ],
+    "resolucao": [
+      "Na primeira fronteira, só avançam as poucas bactérias que, por mutação ao acaso, já toleram a dose seguinte: por isso cada avanço começa em um ponto e se abre em leque.",
+      "Essas mutantes se multiplicam muito, e entre as suas numerosas descendentes aumenta a chance de surgir uma nova mutação, somada à anterior. Repetindo-se o processo, a seleção acumula resistência até a faixa central.",
+      "No salto direto de 0 para 3 000, nenhuma bactéria reunia de uma vez as mutações necessárias."
+    ],
+    "distratores": {
+      "A": "Supõe que o antibiótico dirige a mutação. A mutação ocorre ao acaso; o antibiótico seleciona.",
+      "B": "Raciocínio lamarckista: a tolerância adquirida pelo uso seria herdada.",
+      "D": "Ignora que os avanços partem de poucos pontos, sinal de que só algumas variantes passam.",
+      "E": "Aplica de memória a ideia de resistência preexistente; a montagem sem faixas intermediárias mostra que não havia bactérias resistentes à dose máxima."
+    },
+    "nota": "Elaborada pela equipe da trIA, fora do sistema de sugestões, a partir de Baym, M. et al. Science, v. 353, p. 1147, 2016. Dados conferidos no artigo; figura esquemática desenhada por código. As sugestões da trIA ainda não cobrem Biologia.",
+    "gabarito": 2
   },
   {
     "id": "curado-13",
